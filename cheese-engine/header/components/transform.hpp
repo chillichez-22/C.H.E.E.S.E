@@ -6,23 +6,54 @@
 #include <stdfloat>
 
 #include "components/component.hpp"
+
 #include "maths/vector_3.hpp"
+#include "maths/matrix.hpp"
 
 
 struct Transform3D : public Component{
 
 private:
 
-    std::array< std::float64_t, 3 > positionList = { 0.f, 0.f, 0.f }; /**< Array of 64 Bit floats for positional values */
-    std::array< std::float64_t, 3 > rotationList = { 0.f, 0.f, 0.f }; /**< Array of 64 Bit floats for euler rotation values */
-    std::array< std::float32_t, 3 > scaleList = { 1.f, 1.f, 1.f};     /**< Array of 32 Bit floats for scalar values */
+    std::array< std::float64_t, 3 > m_position = { 0.f, 0.f, 0.f };     /**< Array of 64 Bit floats for positional values */
+    std::array< std::float64_t, 3 > m_rotation = { 0.f, 0.f, 0.f };     /**< Array of 64 Bit floats for euler rotation values, in degrees */
+    std::array< std::float32_t, 3 > m_scale = { 1.f, 1.f, 1.f };        /**< Array of 32 Bit floats for scalar values */
 
 public:
 
     /**
-     * @brief Default Constructor
+     * @brief Default constructor for the transform 3d.
      */
-    Transform3D(){};
+    Transform3D() = default;
+
+
+    /**
+     * @brief Constructor for a new transform 3d.
+     * 
+     * @param name Name of the transform.
+     * @param index Index of the component in the component's list.
+     * 
+     * @param pos Position to initialise the transform with.
+     * @param rotation Euler rotation in degrees, to initialise the transform with.
+     * @param scale Scale to initialise the transform with.
+     */
+    Transform3D(
+
+        std::string name,
+        unsigned int index,
+        Vector3 pos,
+        Vector3 rotation,
+        Vector3 scale
+    );
+
+
+    /**
+     * @brief Default destructor for the transform 3d.
+     */
+    ~Transform3D() = default;
+
+
+    // Outputting
 
     /**
      * @brief Allows the use of `<iostream>` to print this object.
@@ -42,36 +73,52 @@ public:
     }
 
 
-    // Getters
+    // Matrix
 
+    /**
+     * @brief Gets the transform as a 4x4 matrix.
+     * 
+     * @returns `Matrix4x4<float>` - 4x4 Matrix representing the 3d transform.
+     */
+    Matrix4x4<float> getMatrix();
+
+    /**
+     * @brief Updates the transform by a 4x4 matrix.
+     * 
+     * @param matrix Matrix to offset the transform by. Additive, does not completely overwrite the transform 3d. 
+     */
+    void setMatrix( Matrix4x4<float> matrix );
+
+
+    // Getters
 
     // Position
 
     /**
      * @brief Gets the position values for x,y,z axis.
      * 
-     * @returns `Vector3` Vector containing the position in the x,y,z axis.
+     * @returns `Vector3` - Vector containing the position in the x,y,z axis.
      */
     Vector3 getPos() const;
 
     /**
      * @brief Gets the position in the x axis.
      * 
-     * @returns `float` X axis position.
+     * @returns `float` - X axis position.
      */
     float getPosX() const;
 
     /**
      * @brief Gets the position in the y axis.
      * 
-     * @returns `float` Y axis position.
+     * @returns `float` - Y axis position.
      */
     float getPosY() const;
 
     /**
      * @brief Gets the position in the z axis.
      * 
-     * @returns `float` Z axis position.
+     * @returns `float` - Z axis position.
      */
     float getPosZ() const;
 
@@ -81,28 +128,28 @@ public:
     /**
      * @brief Gets the rotation angle ( in degrees ) for x,y,z axis.
      * 
-     * @returns `Vector3` Vector containing the rotation in the x,y,z axis.
+     * @returns `Vector3` - Vector containing the rotation in the x,y,z axis.
      */
     Vector3 getRotation() const;
 
     /**
      * @brief Gets the rotation angle ( in degrees ) in the x axis.
      * 
-     * @returns `float` X axis angle.
+     * @returns `float` - X axis angle.
      */
     float getRotationX() const;
 
     /**
      * @brief Gets the rotation angle ( in degrees ) in the y axis.
      * 
-     * @returns `float` Y axis angle.
+     * @returns `float` - Y axis angle.
      */
     float getRotationY() const;
 
     /**
      * @brief Gets the rotation angle ( in degrees ) in the z axis.
      * 
-     * @returns `float` Z axis angle.
+     * @returns `float` - Z axis angle.
      */
     float getRotationZ() const;
 
@@ -112,28 +159,28 @@ public:
     /**
      * @brief Gets the scale values for x,y,z axis.
      * 
-     * @returns `Vector3` Vector containing the scale in the x,y,z axis.
+     * @returns `Vector3` - Vector containing the scale in the x,y,z axis.
      */
     Vector3 getScale() const;
 
     /**
      * @brief Gets the scale in the x axis.
      * 
-     * @returns `float` X axis scale value.
+     * @returns `float` - X axis scale value.
      */
     float getScaleX() const;
 
     /**
      * @brief Gets the scale in the y axis.
      * 
-     * @returns `float` Y axis scale value.
+     * @returns `float` - Y axis scale value.
      */
     float getScaleY() const;
 
     /**
      * @brief Gets the scale in the z axis.
      * 
-     * @returns `float` Z axis scale value.
+     * @returns `float` - Z axis scale value.
      */
     float getScaleZ() const;
 

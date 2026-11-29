@@ -7,6 +7,8 @@
 #include <glad/glad.h>
 
 
+#include "components/component.hpp"
+
 #include "maths/vector_2.hpp"
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
@@ -19,12 +21,11 @@
  * and a bunch of setters for uniforms.
  * 
  */
-class Shader{
+class Shader: public Component{
 
 private:
 
 	unsigned int m_id; /*< Unique identifier for the shader. */
-    std::string m_name; /*< Name of the shader*/
 
 private:
 
@@ -40,7 +41,6 @@ private:
 	);
 
 
-
 public:
 
 	// Constructors
@@ -53,10 +53,17 @@ public:
 	/**
 	 * @brief Constructor for a new shader.
 	 * 
+	 * @param name Name of the shader.
+     * @param index Index of the component, in it's component list.
+	 * 
 	 * @param vertexPath Pointer to the path for the vertex shader.
 	 * @param fragmentPath Pointer to the path for the fragment shader.
 	 */
 	Shader(
+
+		std::string name,
+    	unsigned int index,
+
 		const char* vertexPath, 
 		const char* fragmentPath
 	);
@@ -68,6 +75,10 @@ public:
 	 * @param fragmentPath Pointer to the path for the fragment shader.
 	 */
 	Shader(
+		
+		std::string name,
+    	unsigned int index,
+
 		std::string vertexPath, 
 		std::string fragmentPath
 	);

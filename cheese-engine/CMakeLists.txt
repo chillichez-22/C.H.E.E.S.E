@@ -4,6 +4,7 @@ set( components_sources
 
     "source/components/component.cpp"
     
+    "source/components/blinn_phong_material.cpp"
     "source/components/material.cpp"
     "source/components/mesh.cpp"
     "source/components/texture.cpp"

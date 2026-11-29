@@ -35,6 +35,9 @@ public:
      * With layout: 3 float, 2 int, 3 float. 
      * 
      * 
+     * @param name Name of the mesh.
+     * @param index Index of the component, in it's component list.
+     * 
      * @param vertexData Contiguous list of floats for the vertex data.
      * @param indexData Contiguous list of ints for the index data.
      * 
@@ -53,6 +56,9 @@ public:
      * 
      */
     Mesh( 
+
+        std::string name,
+        unsigned int index,
 
         std::vector<float> vertexData,
         std::vector<int> indexData,

@@ -93,7 +93,7 @@ The footer section would store data specifying and extensions added to the file,
 
 
 [TGA File Layout](http://tfc.duke.free.fr/coding/tga_specs.pdf)
-[PNG File Layout](https://www.libpng.org/pub/png/spec/1.2/PNG-Structure.html)
+<br>[PNG File Layout](https://www.libpng.org/pub/png/spec/1.2/PNG-Structure.html)
 <br>
 
 
@@ -104,6 +104,36 @@ Prefab data is stored in `.prefab` files in JSON-like data structures.
 They store set data on an entity, including paths to materials, meshes, other components.
 But it may lack a transform however, as it might be instanced.
 <br>
+
+
+
+## Entity-Component-System
+
+
+### World
+
+The world is where both the entities, and components are stored.
+
+Each component is stored in there vectors, of optionals, of there type.
+This is done because if a component is removed, we can replace it with a `nullopt` instead of an empty component.
+Making it safer to check for empty values.
+
+When a component is added it is appended to its own vector as an optional.
+When a component is removed it is replaced with a `nullopt`. Thus meaning the number of elements never decreases.
+
+
+The entities are stored all in one vector of optionals.
+
+
+### Entities
+
+The entity class is a struct with indexes to components in the world's vectors.
+
+
+### Components
+
+The component class is 
+
 
 
 ## Rendering 
@@ -127,9 +157,9 @@ They are then sent onto the gpu into VRAM, and cleared from RAM.
 
 #### Objects
 
-Objects are pre-made lightweight containers held in raw data files. 
+Objects are pre-made lightweight containers held in the world data as raw data. 
 
-They hold a raw transform, as a list of floats. Used for positional, rotational, and scalar transformations.
+They hold a raw transform, as a list of floats; used for positional, rotational, and scalar transformations.
 They also hold file-paths to other raw components. These components specify functionality and allow entities to do more.
 
 The main components for rendering are:

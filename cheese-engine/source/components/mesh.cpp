@@ -5,6 +5,10 @@
 // Constructor
 
 Mesh::Mesh(
+
+    std::string name,
+    unsigned int index,
+
     std::vector<float> vertexData,
     std::vector<int> indexData,
 
@@ -14,7 +18,13 @@ Mesh::Mesh(
 
     int indexOffset,
     int vertexOffset
+
+): Component(
+    name,
+    index
 ){
+
+    
 
     bind(    
         vertexData,

@@ -6,7 +6,7 @@
 /**
  * @brief An empty entity with no components
  */
-class Empty : public Component{
+class Empty : public Entity{
 
 
 };

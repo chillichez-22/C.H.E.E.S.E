@@ -41,11 +41,18 @@ void Shader::checkCompileErrors(
 
 
 Shader::Shader(
+	std::string name,
+    unsigned int index,
+
     std::string vertexPath, 
     std::string fragmentPath
+
 ){
 
 	Shader(
+		name,
+		index,
+		
 		vertexPath.c_str(),
 		fragmentPath.c_str()
 	);
@@ -53,8 +60,16 @@ Shader::Shader(
 
 
 Shader::Shader(
+
+	std::string name,
+    unsigned int index,
+
     const char* vertexPath, 
     const char* fragmentPath
+
+): Component(
+	name,
+	index
 ){
 
 	// 1. retrieve the vertex/fragment source code from filePath

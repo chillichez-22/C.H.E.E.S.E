@@ -9,6 +9,7 @@ private:
     int m_ID = -1; /*< Scene unique ID. */
     std::string m_name = "myNewScene";  /*< Scene's name. */
 
+    
 
 public:
 
