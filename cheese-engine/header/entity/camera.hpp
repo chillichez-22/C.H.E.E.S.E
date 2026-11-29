@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-#include "entity/entity.hpp"
+#include "entity/base_entity.hpp"
 
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
@@ -23,7 +23,6 @@ private:
     Transform3D m_transform;  /**< Transform to position and rotate the camera */ 
 
     Frustum m_cameraViewVolume;   /**< Viewing volume of the camera*/
-
 
     float m_zoom;   /*< Zoom of the camera. */
 

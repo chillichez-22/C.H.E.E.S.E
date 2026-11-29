@@ -5,14 +5,12 @@
 #include <optional>
 #include <cstdint>
 
-
-#include "components/component.hpp"
+#include "components/base_component.hpp"
+#include "components/shader.hpp"
+#include "components/texture.hpp"
 
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
-
-#include "components/shader.hpp"
-#include "components/texture.hpp"
 
 #include "files/texture_manager.hpp"
 
@@ -23,7 +21,7 @@ constexpr std::uint8_t NORMAL_TEXTURE = 2;    /*< Normal texture index. */
 
 
 /** 
- * @class Base material class with colouring and shading properties.
+ * @class Base material component with textures, to specify how a `Mesh` should be textured/coloured.
  */
 class Material : public Component{
 

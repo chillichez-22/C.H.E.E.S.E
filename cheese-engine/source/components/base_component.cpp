@@ -1,4 +1,4 @@
-#include "components/component.hpp"
+#include "components/base_component.hpp"
 
 
 // Constructor

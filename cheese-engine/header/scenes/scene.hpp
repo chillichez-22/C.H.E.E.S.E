@@ -2,6 +2,8 @@
 
 #include <string>
 
+#include "components/components.hpp"
+
 class Scene{
 
 private:
@@ -9,7 +11,8 @@ private:
     int m_ID = -1; /*< Scene unique ID. */
     std::string m_name = "myNewScene";  /*< Scene's name. */
 
-    
+    // Components
+    std::vector< std::optional<  
 
 public:
 

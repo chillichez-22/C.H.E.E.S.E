@@ -3,7 +3,9 @@
 #include <string>
 
 
-
+/**
+ * @brief Base component class.
+ */
 class Component{
 
 protected:

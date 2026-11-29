@@ -5,30 +5,36 @@
 #include "files/texture_manager.hpp"
 
 
-Texture emptyTexture(){
-
-	return Texture( -1, -1, "", "" );
-}
 
 // Private
 
-int TextureManager::findNextSpaceOnTheWall(){
+std::optional<int> TextureManager::findNextSpaceOnTheWall(){
+
+	// Have all slots been taken ?
+	if ( m_textureCount >= TEXTURE_WALL_SIZE ){
+
+		return std::nullopt;
+	}
 
 	// Linearly loops through the wall
-	for( int i = 0; i < m_textureWall.size(); i++ ){
+	for( int i = 0; i < m_textures.size(); i++ ){
 
-		if ( m_textureWall[i] != nullptr ){
+		if ( m_textures[i].has_value() ){
 
-			return i;
+			return std::optional<int>{ i };
 		}
 	}
 
-	return -1;
+	// I dont think this will ever be reached
+	return std::nullopt;
 }
+
 
 int TextureManager::loadTexture( 
     const char* path 
 ){
+
+	throw std::length_error("Path Not Found");
 
     return -1;
 }
@@ -37,83 +43,77 @@ int TextureManager::loadTexture(
 
 // Public
 
+// Constructors
 
 TextureManager::TextureManager(){
 
-	m_textureWall.fill( nullptr );
+	m_textures.fill( std::nullopt );
 	m_textureCount = 0;
 }
 
-TextureManager::~TextureManager(){
-
-    // Frees the memory
-    for( int i = 0; i < TEXTURE_WALL_SIZE; i++ ){
-
-        delete( m_textureWall[ i ] );
-	    m_textureWall[ i ] = nullptr;
-    }
-
-}
+TextureManager::~TextureManager(){}
 
 
-Texture* TextureManager::addTexture( 
-    const char* path 
-){
+// Texture Management 
+
+std::optional< unsigned int > TextureManager::addTexture( const char* path ){
 
 	std::string name = path;
 
-	
 	// Has the texture already been added?
-	Texture* allocatedTex = getTextureFromName( name );
-	if ( allocatedTex != nullptr ){
+	std::optional< Texture > allocatedTex = getTextureFromName( name );
+	if ( allocatedTex.has_value() ){
 
-		return allocatedTex;
+		return allocatedTex.value().getIndex();
 	}
 
 
 	int textureID = loadTexture( path );
-	int textureUnit = findNextSpaceOnTheWall();
 
-	// No more spaces left
-	if ( textureUnit == -1 ){
+	// Gets a unit
+	std::optional<int> textureIndex = findNextSpaceOnTheWall();
+	if ( !textureIndex.has_value() ){
 
-		throw std::length_error( "ERROR: Max space on the texture wall. Too many texture have been loaded." );
-		return nullptr;
-	}
+		std::cerr << "ERROR: Max space on the texture wall. Too many texture have been loaded.";
+		throw std::length_error("Max Textures");
+		return std::nullopt;
+	};
 
-    Texture* newTex = new Texture(
-        textureUnit,
-        textureID,
-        path,
-        name
+
+    Texture newTex = Texture(
+        name,
+		textureIndex.value(),
+        std::uint8_t( textureIndex.value() ),
+        std::uint8_t( textureID ),
+        path
     );
 
-	m_textureWall[ textureUnit ] = newTex;
+	m_textures[ textureIndex.value() ] = std::optional< Texture >{ newTex };
 
-	return newTex;
+	return std::optional< unsigned int >{ textureIndex.value() };
 	
 }
 
-void TextureManager::removeTexture( 
-    int textureUnit 
-){
+void TextureManager::removeTexture( unsigned int texIndex ){
 
-    delete( m_textureWall[ textureUnit ] );
-	m_textureWall[ textureUnit ] = nullptr;
-
-	m_textureCount -= 1;
+	// Does the texture exist ?
+	if ( m_textures[ texIndex ].has_value() ){
+		
+		m_textures[ texIndex ] = std::nullopt;
+	
+		m_textureCount -= 1;
+	}
 };
-
 
 
 // Getters
 
-Texture* TextureManager::getTexture( int texUnit ){
+std::optional< Texture> TextureManager::getTexture( int texIndex ){
 
-	return m_textureWall[ texUnit ];
+	return m_textures[ texIndex ];
 }
 
-Texture* TextureManager::getTextureFromID( int texID ){
+std::optional< Texture> TextureManager::getTextureFromUnit( int texUnit ){
 
 	int texCount = 0;
 
@@ -125,23 +125,23 @@ Texture* TextureManager::getTextureFromID( int texID ){
 		}
 
 		// Texture empty
-		if ( m_textureWall[i] == nullptr ){
+		if ( !m_textures[i].has_value() ){
 			continue;
 		}
 
 
 		texCount++;
 
-		if ( m_textureWall[i]->id == texID ){
-			return m_textureWall[i];
+		if ( m_textures[i].value().getUnit() == texUnit ){
+			return m_textures[i];
 		}
 
 	}
 
-	return nullptr;
+	return std::nullopt;
 }
 
-Texture* TextureManager::getTextureFromName( std::string texName ){
+std::optional< Texture> TextureManager::getTextureFromID( int texID ){
 
 	int texCount = 0;
 
@@ -153,18 +153,46 @@ Texture* TextureManager::getTextureFromName( std::string texName ){
 		}
 
 		// Texture empty
-		if ( m_textureWall[i] == nullptr ){
+		if ( !m_textures[i].has_value() ){
 			continue;
 		}
 
 
 		texCount++;
 
-		if ( m_textureWall[i]->name == texName ){
-			return m_textureWall[i];
+		if ( m_textures[i].value().getId() == texID ){
+			return m_textures[i];
 		}
 
 	}
 
-	return nullptr;
+	return std::nullopt;
+}
+
+std::optional< Texture> TextureManager::getTextureFromName( std::string texName ){
+
+	int texCount = 0;
+
+	for( int i = 0; i < TEXTURE_WALL_SIZE; i++ ){
+
+		// All textures looped through
+		if ( m_textureCount < texCount ){
+			break;
+		}
+
+		// Texture empty
+		if ( !m_textures[i].has_value() ){
+			continue;
+		}
+
+
+		texCount++;
+
+		if ( m_textures[i].value().getName() == texName ){
+			return m_textures[i];
+		}
+
+	}
+
+	return std::nullopt;
 }

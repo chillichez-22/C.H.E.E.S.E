@@ -1,16 +1,7 @@
 #pragma once
 
-#include <cstdint>
-#include <tuple>
-#include <optional>
+// Barrell File for Entities
 
-#include "components/transform.hpp"
-
-
-/**
- * @brief Base entity class for gameobjects in the scene.
- */
-class Entity{
-
-
-};
+#include "entity/base_entity.hpp"
+#include "entity/camera.hpp"
+#include "entity/empty.hpp"

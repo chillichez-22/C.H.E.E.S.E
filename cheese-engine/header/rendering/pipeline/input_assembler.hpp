@@ -4,7 +4,7 @@
 #include <stdfloat>
 
 #include "entity/entity.hpp"
-#include "components/component.hpp"
+#include "components/components.hpp"
 #include "components/transform.hpp"
 
 #include "iterables/buffer.hpp"

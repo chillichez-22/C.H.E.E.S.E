@@ -2,14 +2,15 @@
 
 set( components_sources 
 
-    "source/components/component.cpp"
-    
+    "source/components/components.cpp"
+
+    "source/components/base_component.cpp"
     "source/components/blinn_phong_material.cpp"
     "source/components/material.cpp"
     "source/components/mesh.cpp"
+    "source/components/shader.cpp"
     "source/components/texture.cpp"
     "source/components/transform.cpp"
-    "source/components/shader.cpp"
 
 )
 
@@ -17,6 +18,7 @@ set( entity_sources
 
     "source/entity/entity.cpp"
 
+    "source/entity/base_entity.cpp"
     "source/entity/camera.cpp"
     "source/entity/empty.cpp"
     

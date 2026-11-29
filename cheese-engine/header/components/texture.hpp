@@ -3,13 +3,16 @@
 #include <string>
 #include <cstdint>
 
-#include "components/component.hpp"
+#include "components/base_component.hpp"
 
 
 /**
- * @brief Texture object stored at each position in the wall.
+ * @brief Texture component for holding data in a square map. 
+ * 
+ * @details Stored at each position in the texture wall.
+ * 
  */
-struct Texture : public Component {
+class Texture : public Component {
 
 private:
 

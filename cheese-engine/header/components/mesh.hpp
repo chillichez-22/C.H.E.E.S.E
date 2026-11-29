@@ -3,8 +3,12 @@
 #include <vector>
 #include <glad/glad.h>
 
-#include "components/component.hpp"
+#include "components/base_component.hpp"
 
+
+/**
+ * @brief Mesh component for specifying vertex data.
+ */
 class Mesh : public Component{
 
 private:

@@ -7,7 +7,7 @@
 #include <glad/glad.h>
 
 
-#include "components/component.hpp"
+#include "components/base_component.hpp"
 
 #include "maths/vector_2.hpp"
 #include "maths/vector_3.hpp"
@@ -16,7 +16,9 @@
 
 
 /**
- * @brief 
+ * @brief Shader component specifying how a `Mesh` should be drawn using a `Material`.
+ * 
+ * @details
  * Compiles and links shader code form files, passes file locations as constructor parameters,
  * and a bunch of setters for uniforms.
  * 

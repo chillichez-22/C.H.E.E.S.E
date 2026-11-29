@@ -1,9 +1,12 @@
 #pragma once
 
-#include "components/component.hpp"
+#include "components/base_component.hpp"
 #include "components/material.hpp"
 
 
+/**
+ * @brief Material component with properties for blinn-phong lighting.
+ */
 class BlinnPhongMaterial : public Material{
 
 private:

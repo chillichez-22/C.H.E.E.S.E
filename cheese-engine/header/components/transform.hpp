@@ -5,13 +5,16 @@
 #include <cstdint>
 #include <stdfloat>
 
-#include "components/component.hpp"
+#include "components/base_component.hpp"
 
 #include "maths/vector_3.hpp"
 #include "maths/matrix.hpp"
 
 
-struct Transform3D : public Component{
+/**
+ * @brief Transform component specifying world translations in 3d.
+ */
+class Transform3D : public Component{
 
 private:
 
