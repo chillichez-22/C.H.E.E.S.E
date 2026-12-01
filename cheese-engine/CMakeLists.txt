@@ -78,26 +78,33 @@ set( collisions_sources
 
 set( rendering_sources
     
-    "source/rendering/colour.cpp"
-    "source/rendering/primitives.cpp"
-    "source/rendering/projection.cpp"
-    "source/rendering/vertex.cpp"
-    "source/rendering/view_volume.cpp"
-    "source/rendering/window_manager.cpp"
+    # "source/rendering/colour.cpp"
+    # "source/rendering/primitives.cpp"
+    # "source/rendering/projection.cpp"
+    # "source/rendering/vertex.cpp"
+    # "source/rendering/view_volume.cpp"
+    # "source/rendering/window_manager.cpp"
 
-    # Pipeline
-    "source/rendering/pipeline/fragment_shader.cpp"
-    "source/rendering/pipeline/input_assembler.cpp"
-    "source/rendering/pipeline/primitive_assembler.cpp"
-    "source/rendering/pipeline/rasteriser.cpp"
-    "source/rendering/pipeline/rendering.cpp"
-    "source/rendering/pipeline/vertex_shader.cpp"
+    # # Pipeline
+    # "source/rendering/pipeline/fragment_shader.cpp"
+    # "source/rendering/pipeline/input_assembler.cpp"
+    # "source/rendering/pipeline/primitive_assembler.cpp"
+    # "source/rendering/pipeline/rasteriser.cpp"
+    # "source/rendering/pipeline/rendering.cpp"
+    # "source/rendering/pipeline/vertex_shader.cpp"
 )
 
 set( scenes_sources
     
     "sources/scenes/scene.cpp"
 )
+
+set( setup_sources
+    
+    "source/setup/callbacks.cpp"
+    "source/setup/window_manager.cpp"
+)
+
 
 set( shape_sources
 
@@ -158,6 +165,7 @@ add_library( cheese-engine STATIC
     ${collisions_sources}
     ${rendering_sources}
     ${scene_sources}
+    ${setup_sources}
     ${shape_sources}
     ${ui_sources}
 

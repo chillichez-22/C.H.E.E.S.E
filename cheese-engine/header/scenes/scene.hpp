@@ -12,7 +12,7 @@ private:
     std::string m_name = "myNewScene";  /*< Scene's name. */
 
     // Components
-    std::vector< std::optional<  
+    // std::vector< std::optional< Transform3D > >  
 
 public:
 
