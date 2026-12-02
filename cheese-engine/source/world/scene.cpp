@@ -1,10 +1,11 @@
 #include "world/scene.hpp"
 
+
 /* Getters */
 
-int& Scene::getID(){
+int& Scene::getIndex(){
 
-    return m_ID;
+    return m_index;
 }
 
 std::string& Scene::getName(){
@@ -12,12 +13,17 @@ std::string& Scene::getName(){
     return m_name;
 }
 
+Registry& Scene::getECS(){
+
+    return m_entityComponentSystem;
+}
+
 
 /* Setters */
 
-void Scene::setID( int id ){
+void Scene::setIndex( int index ){
 
-    m_ID = id;
+    m_index = index;
 }
 
 void Scene::setName( const char* name ){

@@ -2,15 +2,21 @@
 
 #include <string>
 
+#include "world/registry.hpp"
 
 
+/**
+ * @brief Scene where a world is stored.
+ */
 class Scene{
 
 private:
 
-    int m_ID = -1; /*< Scene unique ID. */
-    std::string m_name = "myNewScene";  /*< Scene's name. */
+    int m_index = -1;                   /**< Scene's index. */
+    std::string m_name = "myNewScene";  /**< Scene's name. */
     
+    Registry m_entityComponentSystem;   /**< Scene's ECS registry. */ 
+
 
 public:
 
@@ -27,16 +33,14 @@ public:
     ~Scene();
 
 
-
-
     // Getters
 
     /**
-     * @brief Getter for the scene's ID.
+     * @brief Getter for the scene's index.
      * 
-     * @returns `int&` - Reference to the scenes unique ID.
+     * @returns `int&` - Reference to the scenes index.
      */
-    int& getID();
+    int& getIndex();
 
     /**
      * @brief Getter for the scene's name.
@@ -45,18 +49,23 @@ public:
      */
     std::string& getName();
 
+    /**
+     * @brief Getter for the scene's Entity Component Systems ( ECS ) registry.
+     * 
+     * @returns `Registry&` - Reference to the scene's ECS registry.
+     */
+    Registry& getECS();
+
 
     // Setter
 
     /**
-     * @brief Setter the scene's ID. 
+     * @brief Setter the scene's index. 
      * 
-     * This id MUST be unique otherwise.
+     * @param index New index to set.
      * 
-     * 
-     * @param id New id to set.
      */
-    void setID( int id );
+    void setIndex( int index );
 
     /**
      * @brief Setter for the scene's name. 

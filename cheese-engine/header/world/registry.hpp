@@ -7,6 +7,11 @@
 #include "components/components.hpp"
 
 
+/**
+ * @brief Public struct holding a vector of `registerType`s.
+ * 
+ * @tparam registerType Type that the register holds.
+ */
 template < typename registerType >
 struct Register{
 
@@ -18,24 +23,25 @@ public:
 };
 
 
+/**
+ * @brief Class holding `Register`s of each of the `Entity` and `Component` class. 
+ */
 class Registry{
 
 private:
 
-
-    /*< Register of entity: `Entity` ( Base Class ).*/
-    Register< Entity > m_entity_base; 
-    Register< Camera > m_entity_camera; /*< Register of entity: `Camera`.*/
-    Register< Empty > m_entity_empty; /*< Register of entity: `Empty`.*/
+    Register< Entity > m_entity_base;       /**< Register of entity: `Entity` ( Base Class ). */
+    Register< Camera > m_entity_camera;     /**< Register of entity: `Camera`. */
+    Register< Empty > m_entity_empty;       /**< Register of entity: `Empty`. */
 
 
-    Register< Component > m_component_base; /*< Register of component: `Component` ( Base Class ).*/
-    Register< BlinnPhongMaterial > m_component_blinnPhongMaterial; /*< Register of component: `BlinnPhongMaterial`.*/
-    Register< Material > m_component_material; /*< Register of component: `Material`.*/
-    Register< Mesh > m_component_mesh; /*< Register of component: `Mesh`.*/
-    Register< Shader > m_component_shader; /*< Register of component: `Shader`.*/
-    Register< Texture > m_component_texture; /*< Register of component: `Texture`.*/
-    Register< Transform3D > m_component_transform3D; /*< Register of component: `Transform3D`.*/
+    Register< Component > m_component_base;                         /**< Register of component: `Component` ( Base Class ). */
+    Register< BlinnPhongMaterial > m_component_blinnPhongMaterial;  /**< Register of component: `BlinnPhongMaterial`. */
+    Register< Material > m_component_material;                      /**< Register of component: `Material`. */
+    Register< Mesh > m_component_mesh;                              /**< Register of component: `Mesh`. */
+    Register< Shader > m_component_shader;                          /**< Register of component: `Shader`. */
+    Register< Texture > m_component_texture;                        /**< Register of component: `Texture`. */
+    Register< Transform3D > m_component_transform3D;                /**< Register of component: `Transform3D`. */
 
 
 private:
@@ -211,16 +217,24 @@ public:
 
     // Constructor
 
+    /**
+     * @brief Default constructor for a new registry. 
+     */
     Registry() = default;
+    
+    /**
+     * @brief Destructor for a registry. 
+     */
     ~Registry() = default;
 
 
-    /* Getters */
+
+    // Getters
 
     /**
      * @brief Gets a pointer to a value of `entityType` using an `index`.
      * 
-     * @attention It is recommended to get the entity byt it's index, rather than by name, since this is slower.
+     * @attention It is recommended to get the entity by it's index, rather than by name, since this is slower.
      * 
      * @tparam entityType Type of the entity to retrieve.
      * @param index Index of the entity in the list.
@@ -293,6 +307,7 @@ public:
      */
     template < typename componentType >
     componentType* getComponent( std::string& name );
+
 
 
     // Setters

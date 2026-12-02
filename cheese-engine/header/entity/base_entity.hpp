@@ -1,6 +1,9 @@
 #pragma once
 
 #include <string>
+#include <cstdint>
+
+#include "components/components.hpp"
 
 
 /**
@@ -13,6 +16,8 @@ protected:
     std::string m_name = "";   /**< Entity's name. */ 
     unsigned int m_index;  /**< Entity's index in the list. */
 
+
+    std::vector< ComponentReference > m_components;
     
 public:
 
