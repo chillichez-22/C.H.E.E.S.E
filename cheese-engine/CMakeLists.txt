@@ -94,10 +94,6 @@ set( rendering_sources
     # "source/rendering/pipeline/vertex_shader.cpp"
 )
 
-set( scenes_sources
-    
-    "sources/scenes/scene.cpp"
-)
 
 set( setup_sources
     
@@ -144,6 +140,14 @@ set( ui_sources
 )
 
 
+set( world_sources
+    
+    "source/world/registry.cpp"
+    "source/world/scene.cpp"
+)
+
+
+####
 set( external_sources
 
     "external/source/glad/glad.c"      # Glad
@@ -165,10 +169,10 @@ add_library( cheese-engine STATIC
     ${maths_sources}
     ${collisions_sources}
     ${rendering_sources}
-    ${scene_sources}
     ${setup_sources}
     ${shape_sources}
     ${ui_sources}
+    ${world_sources}
 
     ${external_sources}
 

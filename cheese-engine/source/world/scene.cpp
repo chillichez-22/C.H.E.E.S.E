@@ -1,4 +1,4 @@
-#include "scenes/scene.hpp"
+#include "world/scene.hpp"
 
 /* Getters */
 

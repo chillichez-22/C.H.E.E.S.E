@@ -16,8 +16,9 @@
 // Setup
 #include "setup/window_manager.hpp"
 
-// Scenes
-#include "scenes/scene.hpp"
+// World
+#include "world/scene.hpp"
+#include "world/registry.hpp"
 
 
 
@@ -52,8 +53,6 @@ struct DebugTimings{
 };
 
 
-
-
 ////
 
 /**
@@ -64,9 +63,7 @@ void runLoop(
 );
 
 
-
 /* Loops every frame */
-
 
 // Start
 
@@ -87,7 +84,6 @@ void fpsStart(
 void eventStart(
     bool& running
 );
-
 
 
 // Main Loop
@@ -118,7 +114,6 @@ void render(
     Scene& mainScene,
     WindowManager& mainWindowManager
 );
-
 
 
 // End

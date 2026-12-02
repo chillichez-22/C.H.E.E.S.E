@@ -8,5 +8,16 @@
  */
 class Empty : public Entity{
 
+public:
+
+    /**
+     * @brief Default constructor for a new empty.
+     */
+    Empty() = default;
+
+    /**
+     * @brief Deconstructor for the empty.
+     */
+    ~Empty() = default;
 
 };
