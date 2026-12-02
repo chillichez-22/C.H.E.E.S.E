@@ -102,6 +102,7 @@ set( scenes_sources
 set( setup_sources
     
     "source/setup/callbacks.cpp"
+    "source/setup/gameloop.cpp"
     "source/setup/window_manager.cpp"
 )
 

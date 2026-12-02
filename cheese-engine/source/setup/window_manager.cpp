@@ -23,9 +23,10 @@ WindowManager::WindowManager(
 
     // Screen Creation
     
-	SDL_WindowFlags windowFlags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS | SDL_WINDOW_OPENGL; /*< Flag to pass into the window creation. */    
+	SDL_WindowFlags windowFlags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL; /*< Flag to pass into the window creation. */    
 
-	m_windowPtr = SDL_CreateWindow(  /*< SDL Window pointer. */
+    // SDL Window
+	m_windowPtr = SDL_CreateWindow(  
 
 		windowTitle.c_str(), 
 		windowWidth, 
@@ -42,7 +43,8 @@ WindowManager::WindowManager(
         throw std::logic_error("SDL Window Loading Error");
     }
 
-    m_context = SDL_GL_CreateContext( m_windowPtr ); /*< SDL's OpenGl Context. */
+    // SDL's OpenGl Context
+    m_context = SDL_GL_CreateContext( m_windowPtr ); 
     if ( m_context == NULL ){
 
         
@@ -53,7 +55,8 @@ WindowManager::WindowManager(
         throw std::logic_error("SDL Context Loading Error");
     }
 
-    if ( !SDL_GL_MakeCurrent( m_windowPtr, m_context) ){
+    // Binds window and context together
+    if ( !SDL_GL_MakeCurrent( m_windowPtr, m_context) ){ 
 
         
         std::cerr << "ERROR: SDL3 OpenGL Context could not be set-up for rendering. See error: " << "\n"; 
@@ -65,6 +68,7 @@ WindowManager::WindowManager(
 
 
     // Loads GLAD 
+    // Glad is not loaded earlier, since it requires an OpenGl context to be loaded.
     if ( gladLoadGLLoader( ( GLADloadproc )SDL_GL_GetProcAddress ) == 0 ) {
 
         std::cerr << "ERROR: GLAD Loader failed to load OpenGL. See error: " << "\n";
@@ -77,7 +81,6 @@ WindowManager::WindowManager(
     // Sets all the callbacks
     setCallbacks();
 
-    std::cout << "OpenGl Version: " <<  glGetString(GL_VERSION) << "\n";
 
 }
 
