@@ -9,7 +9,7 @@ Camera::Camera(
     float renderDist 
 ){
 
-    m_transform.setPos( camPos );
+    //m_transform.setPos( camPos );
 
     m_cameraViewVolume = Frustum( aspectRatio, fieldOfView, 0.1f, renderDist + 0.1f );
 

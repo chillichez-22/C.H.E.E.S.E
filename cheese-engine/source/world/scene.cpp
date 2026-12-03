@@ -1,5 +1,8 @@
 #include "world/scene.hpp"
 
+Scene::~Scene(){
+
+};
 
 /* Getters */
 

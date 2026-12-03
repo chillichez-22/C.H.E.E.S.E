@@ -1,9 +1,11 @@
 #pragma once
 
+#include <vector>
 #include <string>
-#include <cstdint>
 
-#include "components/components.hpp"
+// Forward declaration
+class BaseRegistrant;
+class ComponentRegistrant;
 
 
 /**
@@ -17,7 +19,7 @@ protected:
     unsigned int m_index;  /**< Entity's index in the list. */
 
 
-    std::vector< ComponentReference > m_components;
+    std::vector< ComponentRegistrant > m_components;
     
 public:
 

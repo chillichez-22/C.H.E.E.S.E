@@ -80,9 +80,9 @@ set( rendering_sources
     
     # "source/rendering/colour.cpp"
     # "source/rendering/primitives.cpp"
-    # "source/rendering/projection.cpp"
+    "source/rendering/projection.cpp"
     # "source/rendering/vertex.cpp"
-    # "source/rendering/view_volume.cpp"
+    "source/rendering/view_volume.cpp"
     # "source/rendering/window_manager.cpp"
 
     # # Pipeline
@@ -142,6 +142,7 @@ set( ui_sources
 
 set( world_sources
     
+    "source/world/registrant.cpp"
     "source/world/registry.cpp"
     "source/world/scene.cpp"
 )

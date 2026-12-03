@@ -57,6 +57,7 @@ BlinnPhongMaterial::BlinnPhongMaterial(
     m_index = index;
 }
 
+BlinnPhongMaterial::~BlinnPhongMaterial(){}
 
 // Uniforms
 

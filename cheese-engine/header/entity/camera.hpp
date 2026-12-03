@@ -20,8 +20,6 @@ class Camera : public Entity{
 
 private:
 
-    Transform3D m_transform;  /**< Transform to position and rotate the camera */ 
-
     Frustum m_cameraViewVolume;   /**< Viewing volume of the camera*/
 
     float m_zoom;   /*< Zoom of the camera. */
@@ -73,14 +71,7 @@ public:
 
 
     // Getters
-
-    /**
-     * @brief Getter for the camera's transform.
-     * 
-     * @returns `Transform3D` - Transform for the camera. Scale is not used.
-     */
-    Transform3D& getTransform();
-
+    
     /**
      * @brief Getter for the camera's view volume.
      * 
