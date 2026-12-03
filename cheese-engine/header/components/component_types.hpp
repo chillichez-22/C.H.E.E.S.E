@@ -2,7 +2,14 @@
 
 #include <cstdint>
 
-#include "components/components.hpp"
+// Forward declarations
+class Component;
+class BlinnPhongMaterial;
+class Mesh;
+class Shader;
+class Texture;
+class Transform3D;
+
 
 
 /**

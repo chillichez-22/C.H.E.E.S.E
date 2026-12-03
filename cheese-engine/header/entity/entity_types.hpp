@@ -2,7 +2,10 @@
 
 #include <cstdint>
 
-#include "entity/entity.hpp"
+// Forward Declarations
+class Entity;
+class Camera;
+class Empty;
 
 
 /**

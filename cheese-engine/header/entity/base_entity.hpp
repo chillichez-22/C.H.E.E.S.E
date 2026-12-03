@@ -3,9 +3,7 @@
 #include <vector>
 #include <string>
 
-// Forward declaration
-class BaseRegistrant;
-class ComponentRegistrant;
+#include "world/registrant.hpp"
 
 
 /**
