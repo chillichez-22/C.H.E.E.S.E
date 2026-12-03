@@ -125,7 +125,7 @@ The scene has one registry that holds registers of every `Entity` type and every
 The retrieval of data is abstracted behind getters and setters in the registry, which is duplicated for both sections entity and component. ( For simplicity and ease of use ).
 
 getEntity< Type >( index )
-getComponent< Type >( index )
+<br>getComponent< Type >( index )
 
 
 
@@ -162,7 +162,16 @@ We can then do this in reverse, by creates two more empty templated structs, wit
 <br>Then define the struct with a template parameter set to the specific enum value.
 <br>And create a variable which is an alias, made with `using`, to a corresponding type/child of `Entity` or `Component`.
 
-So we now have a way of converting from an enum value stored in the `Registrant` to a type of `Register`.
+So we now have a way of converting from an enum value stored in a `Registrant` to a type of `Register`.
+
+The `Registrant` holds a packed unsigned 32bit integer. It is split into two parts: the type, and the index. 
+<br>For now the split is 8bits for the type, with the rest 24bits going to the index. This allows use to define 255 different types, and have 16,777,215 indexes.
+<br>We could double the amount of types to 511 (9Bits), but that would leave us with 8,388,607 (25Bits) indexes. We most likely will not be making above 255 unique types, but however may have more than 8 million indexes for a certain component/entity such as a transform.
+
+This integer stores the enum of a component or entity type, at it's type value, thus why it was defined as uint32.
+<br>We could use a uint64, but this requires 4 more bytes per object and we dont really need the extra types, or indexes.
+<br>In the future we could store the type as a separate uint32, with the index being a uint32, for 64bits, 8 bytes. 
+<br>But we wouldn't be able to use 6 bytes due to padding on the smaller value.
 
 
 <br>
@@ -229,6 +238,42 @@ enum class ComponentType : uint32_t{
 And then conversions for these `enum class`es to c++ types, and vice versa.
 ```c++
 
+// Entity
+
+template < typename Type >
+struct EntityTypeToEnum;
+
+template < EntityType Enum >
+struct EnumToEntityType;
+
+// Component
+
+template < typename Type >
+struct ComponentTypeToEnum;
+
+template < ComponentType Enum >
+struct EnumToComponentType;
+
+. . .
+```
+
+We then add each type and bind them to the switcher ( one is shown here )
+```c++
+. . .
+
+template<>
+struct EntityTypeToEnum< EntityOne >{
+
+    // Conversion from type->enum
+    static constexpr EntityType value = EntityType::ENTITY_ONE;    
+};
+
+template<>
+struct EnumToEntityType< EntityType::ENTITY_ONE >{
+
+    // Conversion from enum->type
+    using value = EntityOne;    
+};
 ```
 
 
