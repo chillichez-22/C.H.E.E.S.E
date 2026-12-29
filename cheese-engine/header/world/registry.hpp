@@ -50,13 +50,18 @@ private:
 public:
 
 
+    // Getters
+
     /**
-     * @brief Gets a pointer to a value from `ecsRegisterPtr` using an `index`.
+     * @brief Gets a pointer to a value using an `index`.
      * 
      * 
      * @param index Index of a value from this register.
      * 
-     * @returns `registerType*` - Pointer to a value from the `ecsRegisterPtr`.  
+     * @returns 
+     * `registerType*` - Pointer to a value.  
+     * 
+     * `nullptr` - Value not found.
      */    
     registerType* getValue( unsigned int& index ){
 
@@ -88,15 +93,17 @@ public:
 
     };
 
-
     /**
-     * @brief Gets a pointer to a value from `ecsRegisterPtr` using a `name`.
+     * @brief Gets a pointer to a value using an `index`.
      * 
      * 
      * @param name Name of a value from this register.
      * 
-     * @returns `registerType*` - Pointer to a value from the `ecsRegisterPtr`.  
-     */
+     * @returns 
+     * `registerType*` - Pointer to a value.  
+     * 
+     * `nullptr` - Value not found.
+     */    
     registerType* getValue( std::string& name ){
 
         // No items in register
@@ -134,6 +141,75 @@ public:
 
     };
 
+
+    /**
+     * @brief Gets a pointer to the register's entire register vector.
+     * 
+     * 
+     * @returns 
+     * `std::vector<registerType>*` - Pointer to a vector of type `registerType`.
+     * 
+     * `nullptr` - Register is empty.
+     */
+    std::vector< registerType >* getRegister(){
+
+        // Vector is empty
+        if ( m_register.size() <= 0 ){
+            return nullptr;
+        }
+
+        return &m_register;
+    }
+
+
+    /**
+     * @brief Gets a pointer to the register's free spaces vector.
+     * 
+     * 
+     * @returns 
+     * `std::vector<unsigned int>*` - Pointer to  of type `unsigned int`.
+     * 
+     * `nullptr` - Vector is empty.
+     */
+    std::vector< unsigned int >* getFreeSpaces(){
+
+        // Vector is empty
+        if ( m_freeSpaces.size() <= 0 ){
+            return nullptr;
+        }
+
+        return &m_freeSpaces;
+    }
+
+
+    /**
+     * @brief Gets the total number of elements, that are not null elements, in the register.
+     * 
+     * @attention 
+     * Calculates the number of ACTIVE elements, excluding those set to be deleted. 
+     * 
+     * Use `getCount()` for the total size of the register.
+     * 
+     * 
+     * @returns `int` - Number of active elements in a register.
+     */
+    int getSize(){
+
+        return m_register.size() - m_freeSpaces.size();
+    }
+
+    /**
+     * @brief Gets the number of elements in the register.
+     * 
+     * @returns `int` - Number of elements in a register.
+     */
+    int getCount(){
+
+        return m_register.size();
+    }
+
+
+    // Setter
 
     /**
      * @brief Adds a new `value` into an `ecsRegisterPtr`.
@@ -240,7 +316,6 @@ public:
     ~Registry() = default;
 
 
-
     // Getters
 
     /**
@@ -263,8 +338,10 @@ public:
     template < typename registerType >
     registerType* getEntity( unsigned int& index ){
 
-        EntityType type = EntityTypeToEnum< registerType >::value;
-        return static_cast< Register< registerType >* >( m_entityPtrs[ static_cast< int >( type ) ] )->getValue( index );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( EntityTypeToEnum< registerType >::value );
+        
+        return static_cast< Register<registerType*> >( m_entityPtrs[ typeNum ] )->getValue( index );
     };
 
     /**
@@ -289,8 +366,53 @@ public:
     template < typename registerType >
     registerType* getEntity( std::string& name ){
 
-        EntityType type = EntityTypeToEnum< registerType >::value;
-        return static_cast< Register< registerType >* >( m_entityPtrs[ static_cast< int >( type ) ] )->getValue( name );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( EntityTypeToEnum< registerType >::value );
+        
+        return static_cast< Register<registerType*> >( m_entityPtrs[ typeNum ] )->getValue( name );
+    };
+
+    /**
+     * @brief Gets a list of pointers to every entity of type `registerType`.
+     * 
+     * 
+     * @tparam registerType Type of the component to retrieve.
+     * 
+     * @returns
+     * `std::vector< registerType* >` - List of pointers to every component of type `registerType`.
+     */
+    template < typename registerType >
+    std::vector< registerType* > getEveryEntity(){
+
+        std::vector< registerType* > ptrList = std::vector< registerType* >();
+
+        // Gets the enum's type and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >(  EntityTypeToEnum< registerType >::value );
+        Register< registerType* > registerObj = static_cast< Register<registerType*> >( m_componentPtrs[ typeNum ] );
+        
+        // Register is empty
+        if ( registerObj.getCount() <= 0 ){
+            
+            return ptrList;
+        }
+        
+
+        // Loops over each component, only adding values that are not marked for deletion
+
+        registerType* valuePtr;
+
+        for ( int i = 0; i < registerObj.getCount(); i++ ){
+            
+            valuePtr = registerObj.getValue( i );
+
+            if ( valuePtr != nullptr ){
+
+                ptrList.push_back( valuePtr );
+            }
+
+        }
+
+        return ptrList;
     };
 
 
@@ -314,8 +436,10 @@ public:
     template < typename registerType >
     registerType* getComponent( unsigned int& index ){
 
-        ComponentType type = ComponentTypeToEnum< registerType >::value;
-        return static_cast< Register< registerType >* >( m_componentPtrs[ static_cast< int >( type ) ] )->getValue( index );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        
+        return static_cast< Register<registerType*> >( m_componentPtrs[ typeNum ] )->getValue( index );
     };
 
     /**
@@ -340,8 +464,53 @@ public:
     template < typename registerType >
     registerType* getComponent( std::string& name ){
 
-        ComponentType type = ComponentTypeToEnum< registerType >::value;
-        return static_cast< Register< registerType >* >( m_componentPtrs[ static_cast< int >( type ) ] )->getValue( name );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        
+        return static_cast< Register<registerType*> >( m_componentPtrs[ typeNum ] )->getValue( name );
+    };
+
+    /**
+     * @brief Gets a list of pointers to every component of type `registerType`.
+     * 
+     * 
+     * @tparam registerType Type of the component to retrieve.
+     * 
+     * @returns
+     * `std::vector< registerType* >*` - Pointer to a list of pointers to every component of type `registerType`.
+     */
+    template < typename registerType >
+    std::vector< registerType* > getEveryComponent(){
+
+        std::vector< registerType* > ptrList = std::vector< registerType* >();
+
+        // Gets the enum's type and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >(  ComponentTypeToEnum< registerType >::value );
+        Register< registerType* > registerObj = static_cast< Register<registerType*> >( m_componentPtrs[ typeNum ] );
+        
+        // Register is empty
+        if ( registerObj.getCount() <= 0 ){
+            
+            return ptrList;
+        }
+        
+
+        // Loops over each component, only adding values that are not marked for deletion
+
+        registerType* valuePtr;
+
+        for ( int i = 0; i < registerObj.getCount(); i++ ){
+            
+            valuePtr = registerObj.getValue( i );
+
+            if ( valuePtr != nullptr ){
+
+                ptrList.push_back( valuePtr );
+            }
+
+        }
+
+        return ptrList;
     };
 
 
@@ -360,8 +529,10 @@ public:
     template < typename registerType >
     unsigned int addEntity(  registerType value ){
 
-        EntityType type = EntityTypeToEnum< registerType >::value;
-        return static_cast< Register< registerType >* >( m_entityPtrs[ static_cast< int >( type ) ] )->addValue( value );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( EntityTypeToEnum< registerType >::value );
+
+        return static_cast< Register<registerType*> >( m_entityPtrs[ typeNum ] )->addValue( value );
     };
 
     /**
@@ -377,8 +548,10 @@ public:
     template < typename registerType >
     unsigned int addComponent(  registerType value ){
 
-        ComponentType type = ComponentTypeToEnum< registerType >::value;
-        return static_cast< Register< registerType >* >( m_componentPtrs[ static_cast< int >( type ) ] )->addValue( value );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+
+        return static_cast< Register<registerType*> >( m_componentPtrs[ typeNum ] )->addValue( value );
     };
 
 
@@ -392,8 +565,10 @@ public:
     template < typename registerType >
     void removeEntity( unsigned int index ){
 
-        EntityType type = EntityTypeToEnum< registerType >::value;
-        static_cast< Register< registerType >* >( m_entityPtrs[ static_cast< int >( type ) ] )->removeValue( index );
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( EntityTypeToEnum< registerType >::value );
+
+        static_cast< Register<registerType*> >( m_entityPtrs[ typeNum ] )->removeValue( index );
     };
     
     /**
@@ -406,9 +581,10 @@ public:
     template < typename registerType >
     void removeComponent( unsigned int index ){
 
-        ComponentType type = ComponentTypeToEnum< registerType >::value;
-        static_cast< Register< registerType >* >( m_componentPtrs[ static_cast< int >( type ) ] )->removeValue( index );
-    };
+        // Gets the enum's type, and casts the underlying uint32 to an int
+        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
 
+        static_cast< Register<registerType*> >( m_componentPtrs[ typeNum ] )->removeValue( index );
+    };
 
 };

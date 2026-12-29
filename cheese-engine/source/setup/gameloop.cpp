@@ -102,7 +102,8 @@ void render(
 
     glClear( GL_COLOR_BUFFER_BIT ); // Start
 
-    //mainScene.renderAll( deltaTime, mainWindowManager.getWindowPtr() );
+    mainScene.renderScene( deltaTime, mainWindowManager.getWindowPtr() );
+    mainScene.renderUI( deltaTime, mainWindowManager.getWindowPtr() );
 
     SDL_GL_SwapWindow( mainWindowManager.getWindowPtr() ); // End
 }

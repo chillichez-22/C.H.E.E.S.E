@@ -1,22 +1,20 @@
 #pragma once
 
 #include <cstdint>
+#include <stdfloat>
 #include <stdexcept>
-
 
 #include "entity/entity_types.hpp"
 #include "components/component_types.hpp"
 
 
-
-constexpr uint32_t TYPE_BIT = 8U;      /**< Allocated bits for the type of a component. */
-constexpr uint32_t INDEX_BIT = 24U;     /**< Allocated bits for the index of a component. */
+constexpr uint32_t TYPE_BIT = 9U;       /**< Allocated bits for the type of a component. */
+constexpr uint32_t INDEX_BIT = 23U;     /**< Allocated bits for the index of a component. */
 
 constexpr uint32_t TYPE_MASK = ( 1U << TYPE_BIT ) - 1;      /**< Bit shift by `TYPE_BIT`. */
-constexpr uint32_t INDEX_MASK = ( 1U << INDEX_BIT ) - 1;     /**< Bit shift by `INDEX_BIT`. */
+constexpr uint32_t INDEX_MASK = ( 1U << INDEX_BIT ) - 1;    /**< Bit shift by `INDEX_BIT`. */
 
 
-//
 /**
  * @brief Abstract class for a registry registrant.
  */
@@ -43,8 +41,10 @@ public:
     /**
      * @brief Getter for the type.
      * 
+     * @details 
+     * Returns the enum index for either a `ComponentType` or `EntityType`.
      * 
-     * @tparam T Type of the reference. 
+     * 
      * @returns `uint32_t` - Type of the reference.
      */
     uint32_t getType(){
@@ -85,7 +85,7 @@ public:
 
         if ( typeUint > TYPE_MASK ){
 
-            throw std::overflow_error( "Index Too Large" );
+            throw std::overflow_error( "Type Too Large" );
         }
 
         m_packedTypeIndex = m_packedTypeIndex & ( ~( TYPE_MASK << INDEX_BIT ) ); // Clears
@@ -122,7 +122,6 @@ public:
      * 
      */
     void setType( EntityType type );    
-    
 };
 
 /**
