@@ -1,10 +1,12 @@
 #pragma once
 
 #include <cstdint>
+#include <array>
 
 // Forward declarations
 class Component;
 class BlinnPhongMaterial;
+class Material;
 class Mesh;
 class Shader;
 class Texture;
@@ -23,9 +25,21 @@ enum class ComponentType : uint32_t{
     MESH,
     SHADER,
     TEXTURE,
-    TRANSFORM3D
+    TRANSFORM3D,
+    Count
 };
 
+//< Every type of component, so we can easily loop over them all
+constexpr std::array< ComponentType, 7 > AllComponentTypes = {
+
+    ComponentType::COMPONENT,
+    ComponentType::BLINN_PHONG_MATERIAL,
+    ComponentType::MATERIAL,
+    ComponentType::MESH,
+    ComponentType::SHADER,
+    ComponentType::TEXTURE,
+    ComponentType::TRANSFORM3D
+};
 
 
 /**
@@ -33,7 +47,11 @@ enum class ComponentType : uint32_t{
  * 
  * Call `::value` for the conversion.
  * 
+ * 
+ * E.G: `ComponentTypeToEnum< Mesh >::value`
+ * 
  * @tparam Type Type to convert into an enum
+ * 
  */
 template < typename Type >
 struct ComponentTypeToEnum;
@@ -42,6 +60,10 @@ struct ComponentTypeToEnum;
  * @brief Converts the `Enum` to a type of that enum.
  * 
  * Call `::value` for the conversion.
+ * 
+ * 
+ * E.G: `EnumToComponentType< ComponentType::MESH >::value`
+ * 
  * 
  * @tparam Enum Enum to convert into a type
  */
@@ -83,6 +105,20 @@ template<>
 struct EnumToComponentType< ComponentType::BLINN_PHONG_MATERIAL >{
 
     using value = BlinnPhongMaterial;   // Conversion from enum->type
+};
+
+
+
+template<>
+struct ComponentTypeToEnum< Material >{
+
+    static constexpr ComponentType value = ComponentType::MATERIAL;
+};
+
+template<>
+struct EnumToComponentType< ComponentType::MATERIAL >{
+
+    using value = Material;   // Conversion from enum->type
 };
 
 

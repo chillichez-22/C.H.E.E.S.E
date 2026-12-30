@@ -7,6 +7,7 @@ set( CMAKE_CXX_STANDARD 26 )
 set( CMAKE_CXX_STANDARD_REQUIRED ON )
 set( CMAKE_CXX_EXTENSIONS ON )
 
+
 # External dependencies
 find_package( SDL3 REQUIRED )
 
@@ -59,6 +60,8 @@ if( IS_TESTING )
     include(GoogleTest)
     gtest_discover_tests( ${PROJECT_NAME}-testing )
 
+    target_compile_options( ${PROJECT_NAME}-testing PRIVATE -std=c++26 )
+
 else()
  
     # Creates main build
@@ -70,6 +73,8 @@ else()
             cheese-engine
     )
 
-endif()
+    target_compile_options( ${PROJECT_NAME}-main PRIVATE -std=c++26 )
 
+
+endif()
 

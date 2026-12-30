@@ -4,7 +4,6 @@
 #include <stdfloat>
 #include <stdexcept>
 
-#include "entity/entity_types.hpp"
 #include "components/component_types.hpp"
 
 
@@ -68,7 +67,7 @@ public:
         }
 
         m_packedTypeIndex = m_packedTypeIndex & ( ~INDEX_MASK ); // Clears
-        m_packedTypeIndex = m_packedTypeIndex || index; // Adds index
+        m_packedTypeIndex = m_packedTypeIndex | index; // Adds index
     };
 
     /**
@@ -89,40 +88,11 @@ public:
         }
 
         m_packedTypeIndex = m_packedTypeIndex & ( ~( TYPE_MASK << INDEX_BIT ) ); // Clears
-        m_packedTypeIndex = m_packedTypeIndex || ( typeUint << INDEX_BIT ); // Adds index
+        m_packedTypeIndex = m_packedTypeIndex | ( typeUint << INDEX_BIT ); // Adds index
     };
 
 };
 
-
-/**
- * @brief Registrant to an entity with type and index.
- */
-class EntityRegistrant : public BaseRegistrant{
-
-public:
-
-    // Getters
-
-    /**
-     * @brief Getter for the entity type.
-     * 
-     * @returns `uint32_t` - Type of the reference.
-     * 
-     */
-    EntityType getType();
-
-
-    // Setter
-
-    /**
-     * @brief Setter for the entity type.
-     * 
-     * @param type Type to set. Max size: `TYPE_BIT` bits, or value `TYPE_MASK`.
-     * 
-     */
-    void setType( EntityType type );    
-};
 
 /**
  * @brief Registrant to a component with type and index.
@@ -136,20 +106,48 @@ public:
     /**
      * @brief Getter for the component type.
      * 
-     * @returns `uint32_t` - Type of the reference.
+     * @returns `uint32_t` - Component enum type to get.
      * 
      */
     ComponentType getType();
-
+    
+    // TODO: Fix Issues with templating:
+    //
+    // /**
+    //  * @brief Setter for the component type.
+    //  * 
+    //  * @returns Component type to get.
+    //  * 
+    //  */
+    // template< typename T >
+    // constexpr T getType(){
+    //
+    //     return ComponentTypeToEnum< static_cast<ComponentType>(BaseRegistrant::getType()) >::value;
+    // };    
 
     // Setter
 
     /**
      * @brief Setter for the component type.
      * 
-     * @param type Type to set. Max size: `TYPE_BIT` bits, or value `TYPE_MASK`.
+     * @param type Component enum type to set. Max size: `TYPE_BIT` bits, or value `TYPE_MASK`.
      * 
      */
     void setType( ComponentType type );    
+
+    // TODO: Fix Issues with templating:
+    //
+    // /**
+    //  * @brief Setter for the component type.
+    //  * 
+    //  * @tparam type Component type to set.
+    //  * 
+    //  */
+    // template< typename compType >
+    // void setType(){
+    //
+    //     BaseRegistrant::setType( ComponentTypeToEnum< compType >::value );
+    // };    
+    
 };
 

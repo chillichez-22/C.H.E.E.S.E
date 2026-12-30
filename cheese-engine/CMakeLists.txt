@@ -20,7 +20,6 @@ set( entity_sources
 
     "source/entity/base_entity.cpp"
     "source/entity/camera.cpp"
-    "source/entity/empty.cpp"
     
 )
 
