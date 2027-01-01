@@ -17,7 +17,7 @@ protected:
     unsigned int m_index;  /**< Entity's index in the list. */
 
 
-    std::vector< ComponentRegistrant > m_components;
+    std::vector< Registrant > m_components;
     
 public:
 

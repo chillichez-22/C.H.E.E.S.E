@@ -50,7 +50,6 @@ private:
 
 public:
 
-
     // Getters
 
     /**
@@ -257,7 +256,6 @@ public:
 
     };
 
-
 };
 
 
@@ -280,7 +278,7 @@ private:
     template< ComponentType componentType >
     void createRegister(){
 
-        using actualType = typename EnumToComponentType<componentType>::value;
+        using actualType = typename EnumToType<componentType>::type;
 
         m_components[ static_cast< int >( componentType ) ] = std::make_unique< Register< actualType > >();
     }
@@ -406,7 +404,7 @@ public:
     registerType* getComponent( unsigned int& index ){
 
         // Gets the enum's type, and casts the underlying uint32 to an int
-        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        int typeNum = static_cast< int >( TypeToEnum< registerType >::value );
         
         return static_cast< Register<registerType*> >( m_components[ typeNum ] )->getValue( index );
     };
@@ -434,7 +432,7 @@ public:
     registerType* getComponent( std::string& name ){
 
         // Gets the enum's type, and casts the underlying uint32 to an int
-        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        int typeNum = static_cast< int >( TypeToEnum< registerType >::value );
         
         return static_cast< Register<registerType*> >( m_components[ typeNum ] )->getValue( name );
     };
@@ -454,7 +452,7 @@ public:
         std::vector< registerType* > ptrList = std::vector< registerType* >();
 
         // Converts the tparam to an enum value, and finds the corresponding component register
-        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        int typeNum = static_cast< int >( TypeToEnum< registerType >::value );
         Register< registerType* > registerObj = static_cast< Register<registerType*> >( m_components[ typeNum ] );
         
         // Register is empty
@@ -511,7 +509,7 @@ public:
     unsigned int addComponent(  registerType value ){
 
         // Gets the enum's type, and casts the underlying uint32 to an int
-        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        int typeNum = static_cast< int >( TypeToEnum< registerType >::value );
 
         return static_cast< Register<registerType*> >( m_components[ typeNum ] )->addValue( value );
     };
@@ -541,7 +539,7 @@ public:
     void removeComponent( unsigned int index ){
 
         // Gets the enum's type, and casts the underlying uint32 to an int
-        int typeNum = static_cast< int >( ComponentTypeToEnum< registerType >::value );
+        int typeNum = static_cast< int >( TypeToEnum< registerType >::value );
 
         static_cast< Register<registerType*> >( m_components[ typeNum ] )->removeValue( index );
     };
