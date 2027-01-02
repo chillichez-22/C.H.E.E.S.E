@@ -38,6 +38,11 @@ public:
         unsigned int index
     );
 
+    /**
+     * @brief Default destructor for the component.
+     */
+    ~Component() = default;
+
 
     /**
      * @brief Runs only once, when this component is first initialised.
