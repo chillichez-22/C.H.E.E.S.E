@@ -5,16 +5,11 @@
 #include <vector>
 #include <string>
 
-
 #include "entity/entity.hpp"
-
 #include "iterables/buffer.hpp"
-
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
-
 #include "rendering/vertex.hpp"
-
 
 
 /**
@@ -38,8 +33,6 @@ entityType& loadObject(
     Buffer< uint32_t >& indexBuffer 
 ); 
 
-
-
 /**
  * @brief 
  * Checks if the `checkVertex` is in the `vertexVec`. And if it is, returns its index from `indexVec`. 
@@ -50,16 +43,12 @@ entityType& loadObject(
  * @param checkVertex Vertex to check if inside the `vertexVec`.
  * 
  * @returns `int32_t` - index from `indexVec` if found. Otherwise `-1`.
- * 
  */
 int32_t checkIfVertexInList( 
     Buffer< ObjectVertex > vertexVec, 
     Buffer< uint32_t > indexVec, 
     ObjectVertex checkVertex 
 );
-
-
-
 
 /**
  * @brief Loads the `vertexList` into the `vertexBufferPtr` and `indexBufferPtr`.
@@ -79,24 +68,20 @@ entityType& loadVertexData(
     entityType& entity, 
     std::array< ObjectVertex, arraySize >&vertexList,
     Buffer< ObjectVertex >& vertexBuffer, 
-    Buffer< uint32_t >& indexBuffer ){
-
+    Buffer< uint32_t >& indexBuffer 
+){
     if ( vertexList.size() == 0 ){
-        
         return entity;
     }
 
     Buffer< ObjectVertex > tempVertBuffer;
     Buffer< uint32_t > tempIndexBuffer;
 
-
     // // TODO: Have a cache to store last known vertices, then loop over this first to find a cache hit. 
     // //       Then only if a cache hit is not found, we go back and check the main tempVertexBuffer for duplicates.
     //
     // Buffer< ObjectVertex, 4 > vertexCache; /** < Stores the last 4 vertices, as they may have been reused */
     // Buffer< uint32_t, 4 > indexCache; /** < Stores the last 4 indicies, as they may have been reused */
-
-
 
     // Adds the first index, so we dont need an if to check if the `tempVertBuffer` and `tempIndexBuffer` are empty or not. 
 
@@ -107,24 +92,20 @@ entityType& loadVertexData(
     tempIndexBuffer.push_back( index );
 
     if ( vertexList.size() > 1 ){
-
         // Loops over vertices, not including the first `0` since we did that above. 
         for ( uint32_t v = 1; v < vertexList.size(); v++ ){
-
             vertex = vertexList[v];
-
             index = checkIfVertexInList( tempVertBuffer, tempIndexBuffer, vertex );
 
             // Not in list, therefore `index` needs changing, and `tempVertBuffer` needs updating
             if ( index == -1 ){
-
                 index = tempVertBuffer.push_back( vertex );
             }
             
             tempIndexBuffer.push_back( uint32_t( index ) );
-        
         }
     }
+
     entity.vertexCount = tempIndexBuffer.size();
 
     // Sets the offsets before adding the new items to the Buffers 

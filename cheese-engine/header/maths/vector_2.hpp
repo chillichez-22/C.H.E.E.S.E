@@ -67,9 +67,7 @@ struct Vector2{
      * @returns `ostream` Output stream object. 
      */
     friend std::ostream& operator<<( std::ostream& os, const Vector2 obj ){
-
         os << "{" << obj.x << "," << obj.y << "}";
-        
         return os;
     }
 
@@ -80,7 +78,7 @@ struct Vector2{
      * 
      * @param vector Other vector to compare.
      * 
-     * @return Comparison of the two vectors.
+     * @return `bool` - Comparison of the two vectors.
      */
     bool operator==( Vector2& vector );
 
@@ -89,7 +87,7 @@ struct Vector2{
      * 
      * @param vector Other vector to compare.
      * 
-     * @return Comparison of the two vectors.
+     * @return `bool` - Comparison of the two vectors.
      */
     bool operator!=( Vector2& vector );
 
@@ -101,7 +99,7 @@ struct Vector2{
      * 
      * @param vector Other vector to add.
      * 
-     * @return Addition of the two vectors.
+     * @returns `Vector2` - Addition of the two vectors.
      */
     Vector2 operator+( Vector2& vector );
 
@@ -110,7 +108,7 @@ struct Vector2{
      * 
      * @param vector Other vector to sub.
      * 
-     * @return Subtraction of the two vectors.
+     * @returns `Vector2` - Subtraction of the two vectors.
      */
     Vector2 operator-( Vector2& vector );
 
@@ -119,7 +117,7 @@ struct Vector2{
      * 
      * @param vector Other vector to multiply.
      * 
-     * @return Multiplication of the two vectors.
+     * @returns `Vector2` - Multiplication of the two vectors.
      */
     Vector2 operator*( Vector2& vector );
 
@@ -128,7 +126,7 @@ struct Vector2{
      * 
      * @param vector Other vector to divide.
      * 
-     * @return Division of the two vectors.
+     * @returns `Vector2` - Division of the two vectors.
      */
     Vector2 operator/( Vector2& vector );
 
@@ -137,7 +135,7 @@ struct Vector2{
      * 
      * @param vector Other vector to add.
      * 
-     * @return Vector raised by the `scale`.
+     * @returns `Vector2` - Vector raised by the `scale`.
      */
     Vector2 operator^( float& scale );
 
@@ -185,14 +183,14 @@ struct Vector2{
     /**
      * @brief Returns the gradient of this Vector2.
      * 
-     * @return Float of the gradient of the Vector2.
+     * @returns `float` - Gradient of the Vector2.
     */
     float gradient();
 
     /**
      * @brief Returns the magnitude of this Vector2.
      * 
-     * @return Float of the magnitude of the Vector2.
+     * @returns `float` - Magnitude of the Vector2.
      */
     float magnitude();
 
@@ -204,16 +202,16 @@ struct Vector2{
     /**
      * @brief Returns the unit vector of this Vector2.
      *
-     * @return Vector2 for the unit vector.
+     * @return `Vector2` - Unit vector for this vector.
      */
     Vector2 normalised();
 
     /**
      * @brief Scales this Vector2 by the inputted factor.
      * 
-     * @attention This does NOT scale the vector TO the inputted factor, it simply
-     *            multiplies the vector BY the scale. scaleTo( ) scales the vector to 
-     *            the inputted factor.
+     * @attention 
+     * This does NOT scale the vector TO the inputted factor, it simply multiplies the vector BY the scale. 
+     * `scaleTo()` scales the vector to the inputted factor.
      * 
      * @param factor Factor to scale the Vector2.
      */
@@ -238,7 +236,7 @@ struct Vector2{
      * 
      * @param factor Factor to scale the Vector2.
      * 
-     * @return Vector2 scaled by the factor.
+     * @return `Vector2` - Vector scaled by the factor.
      */
     Vector2 scaled( float factor );
 
@@ -250,7 +248,7 @@ struct Vector2{
      * 
      * @param factor Length to set the Vector2's magnitude.
      * 
-     * @return Vector2 scaled to the factor.
+     * @return `Vector2` - Vector scaled to the factor.
      */
     Vector2 scaledTo( float factor );
 
@@ -264,14 +262,14 @@ struct Vector2{
      *            functions; are you sure your using the correct method? 
      *            `angleRadians( )` returns the radian angle.
      * 
-     * @return Float of the Vector2's inner angle in degrees.
+     * @returns `float` - Vector2's inner angle in degrees.
      */
     float angleDegrees();
 
     /**
      * @brief Returns the angle of this Vector2 in radians.
      * 
-     * @return Float of the Vector2's inner angle in radians.
+     * @returns `float` - Vector2's inner angle in radians.
      */
     float angleRadians();
 
@@ -284,6 +282,6 @@ struct Vector2{
  * @param vectorOne First vector.
  * @param vectorTwo Second vector.
  * 
- * @return Float of the dot product of the Vector2s.
+ * @returns `float` - Dot product of the Vector2s.
  */
 float dot( Vector2& vectorOne, Vector2& vectorTwo );

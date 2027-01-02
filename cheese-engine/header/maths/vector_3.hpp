@@ -37,7 +37,7 @@ public:
      * @param yVal Float for the y component
      * @param zVal Float for the z component
      * 
-     * @return `Vector3` new Vector3
+     * @returns `Vector3` - `Vector3` -  new Vector3
      */
     Vector3( 
         float xVal, 
@@ -76,7 +76,7 @@ public:
      * @param os Output stream object.
      * @param obj Object to output into stream.
      * 
-     * @returns `ostream` Output stream object. 
+     * @returns `ostream` - Output stream object. 
      */
     friend std::ostream& operator<<( std::ostream& os, const Vector3 obj ){
 
@@ -92,7 +92,7 @@ public:
      * 
      * @param vector Other vector to compare.
      * 
-     * @return Comparison of the two vectors.
+     * @returns `bool` - Comparison of the two vectors.
      */
     bool operator==( Vector3& vector );
 
@@ -101,7 +101,7 @@ public:
      * 
      * @param vector Other vector to compare.
      * 
-     * @return Comparison of the two vectors.
+     * @returns `bool` - Comparison of the two vectors.
      */
     bool operator!=( Vector3& vector );
 
@@ -113,7 +113,7 @@ public:
      * 
      * @param vector Other vector to add.
      * 
-     * @return Addition of the two vectors.
+     * @returns `Vector3` - Addition of the two vectors.
      */
     Vector3 operator+( Vector3& vector );
 
@@ -122,7 +122,7 @@ public:
      * 
      * @param vector Other vector to sub.
      * 
-     * @return Subtraction of the two vectors.
+     * @returns `Vector3` - Subtraction of the two vectors.
      */
     Vector3 operator-( Vector3& vector );
 
@@ -131,7 +131,7 @@ public:
      * 
      * @param vector Other vector to multiply.
      * 
-     * @return Multiplication of the two vectors.
+     * @returns `Vector3` - Multiplication of the two vectors.
      */
     Vector3 operator*( Vector3& vector );
 
@@ -140,7 +140,7 @@ public:
      * 
      * @param vector Other vector to divide.
      * 
-     * @return Division of the two vectors.
+     * @returns `Vector3` - Division of the two vectors.
      */
     Vector3 operator/( Vector3& vector );
 
@@ -149,7 +149,7 @@ public:
      * 
      * @param vector Other vector to add.
      * 
-     * @return Vector raised by the `scale`.
+     * @returns `Vector3` - Vector raised by the `scale`.
      */
     Vector3 operator^( float& scale );
 
@@ -200,7 +200,7 @@ public:
      *
      * @param otherVector Second vector to add.
      * 
-     * @return New Vector3 of the added Vector3s.
+     * @returns `Vector3` - New Vector3 of the added Vector3s.
      */
     Vector3 add( Vector3& otherVector );
 
@@ -209,7 +209,7 @@ public:
      *
      * @param otherVector Second vector to subtract.
      * 
-     * @return New Vector3 of the subtracted Vector3s.
+     * @returns `Vector3` - New Vector3 of the subtracted Vector3s.
      */
     Vector3 sub( Vector3& otherVector );
 
@@ -218,7 +218,7 @@ public:
      *
      * @param otherVector Second vector to multiply.
      * 
-     * @return New Vector3 of the divided Vector3s.
+     * @returns `Vector3` - New Vector3 of the divided Vector3s.
      */
     Vector3 multiply( Vector3& otherVector );
 
@@ -227,7 +227,7 @@ public:
      *
      * @param otherVector Second vector to divide.
      * 
-     * @return New Vector3 of the divided Vector3s.
+     * @returns `Vector3` - New Vector3 of the divided Vector3s.
      */
     Vector3 divide( Vector3& otherVector );
 
@@ -237,7 +237,7 @@ public:
     /**
      * @brief Returns the magnitude of the inputted Vector3s.
      * 
-     * @return Float of the magnitude of the Vector3s.
+     * @returns `float` - Float of the magnitude of the Vector3s.
      */
     float magnitude();
 
@@ -250,7 +250,7 @@ public:
      * 
      * @param factor Factor to scale the Vector3.
      * 
-     * @return Vector3 of the vector scaled.
+     * @returns `Vector3` - Vector3 of the vector scaled.
      */
     Vector3 scale( float factor );
 
@@ -262,7 +262,7 @@ public:
      * 
      * @param factor Length to set the Vector3's magnitude.
      * 
-     * @return Vector3 of the vector scaled to the factor.
+     * @returns `Vector3` - Vector3 of the vector scaled to the factor.
      */
     Vector3 scaleTo( float factor );
 
@@ -271,7 +271,7 @@ public:
      * 
      * @param vector Vector to calculate the unit vector.
      * 
-     * @return Vector3 for the unit vector.
+     * @returns `Vector3` - Vector3 for the unit vector.
      */
     Vector3 unit();
 
@@ -285,14 +285,14 @@ public:
      *            functions; are you sure your using the correct method ? 
      *            angleRadians( ) returns the radian angle.
      * 
-     * @return Vector3 representing the Vector3's 3 inner angles in degrees.
+     * @returns `Vector3` - Vector3 representing the Vector3's 3 inner angles in degrees.
      */
     Vector3 angleDegrees();
 
     /**
      * @brief Returns the 3 inner angles of the inputted Vector3 in radians.
      * 
-     * @return Vector3 representing the Vector3's 3 inner angles in radians.
+     * @returns `Vector3` - Vector3 representing the Vector3's 3 inner angles in radians.
      */
     Vector3 angleRadians();
 };
@@ -303,7 +303,7 @@ public:
  * @param vectorOne First vector.
  * @param vectorTwo Second vector.
  * 
- * @return Float of the dot product of the Vector3s.
+ * @returns `float` - Float of the dot product of the vectors.
  */
 float dot( Vector3& vectorOne, Vector3& vectorTwo );
 
@@ -314,6 +314,6 @@ float dot( Vector3& vectorOne, Vector3& vectorTwo );
  * @param vectorOne First vector.
  * @param vectorTwo Second vector.
  * 
- * @return Vector3 of the cross product of the Vector3s.
+ * @returns `Vector3` - Vector3 of the cross product of the Vector3s.
  */
 Vector3 cross( Vector3& vectorOne, Vector3& vectorTwo );

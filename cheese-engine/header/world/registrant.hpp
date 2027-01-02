@@ -23,7 +23,6 @@ private:
 
     uint32_t m_packedTypeIndex; /**< Packed type and index data. Layout: `TYPE_BIT` | `INDEX_BIT` [ No^ Types: `TYPE_MASK`; No^ Indexes: `INDEX_MASK` ] */
 
-
     // Setter
 
     /**
@@ -41,12 +40,11 @@ private:
      */
     void setType( ComponentType type );
 
-
 public:
 
     // Getter
 
-     /**
+    /**
      * @brief Getter for the index.
      * 
      * @returns `uint32_t` - Type of the reference.
@@ -62,7 +60,6 @@ public:
      */
     uint32_t getRawType();
 
-
     /**
      * @brief Getter for the type.
      * 
@@ -73,6 +70,5 @@ public:
      * @returns `ComponentType` - Type of the reference.
      */
     ComponentType getType();
-
 
 };

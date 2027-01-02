@@ -22,17 +22,20 @@ struct Ray2D{
      * @param originPos Origin point, where the ray starts from.
      * @param dirVec Direction the ray will face.
      * 
-     * @returns `Ray2D` New Ray2D.
+     * @returns `Ray2D` - New Ray2D.
      */
     Ray2D( Vector2 originPos, Vector2 dirVec );
 
 };
 
+/**
+ * @brief Data upon the hit of a `Ray2D` with another object.
+ */
 struct RayHit2D{
 
-    Vector2 collision; /**< Collision point of the ray hit.*/
-    Vector2 uv; /**< UV coord of the ray hit. */
-    float t; /**< Scalar value from the ray, for the hit */
+    Vector2 collision;  /**< Collision point of the ray hit.*/
+    Vector2 uv;         /**< UV coord of the ray hit. */
+    float t;            /**< Scalar value from the ray, for the hit */
 
     /**
      * @brief Default Constructor
@@ -46,5 +49,9 @@ struct RayHit2D{
      * @param uvCoord Coordinate for the UV value.
      * @param tValue T value of the scalar distance, for the collision's point along the ray's direction.
      */
-    RayHit2D( Vector2 collisionPoint, Vector2 uvCoord, float tValue );
+    RayHit2D( 
+        Vector2 collisionPoint, 
+        Vector2 uvCoord, 
+        float tValue 
+    );
 };

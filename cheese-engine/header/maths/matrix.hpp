@@ -47,6 +47,9 @@ public:
      */
     Matrix(){};
 
+    /**
+     * @brief Default destructor
+     */
     ~Matrix() = default;
 
 
@@ -55,23 +58,16 @@ public:
     /**
      * @brief Returns the number of rows in the matrix.
      * 
-     * @returns `uint8_t` Number of rows.
+     * @returns `uint8_t` - Number of rows.
      */
-    uint8_t getRows(){
-        
-        return rows;
-    };
+    uint8_t getRows(){ return rows; }
 
     /**
      * @brief Returns the number of columns in the matrix.
      * 
-     * @returns `uint8_t` Number of columns.
+     * @returns `uint8_t` - Number of columns.
      */
-    uint8_t getCols(){
-
-        return cols;
-    };
-    
+    uint8_t getCols(){ return cols; }
     
     /**
      * @brief Retrieves the integer value at matrix pos `indexRow`, `indexCol`.
@@ -79,34 +75,28 @@ public:
      * @param indexRow Row index
      * @param indexCol Column index
      * 
-     * @return `valueType` Value at `indexRow`, `indexCol`
+     * @return `valueType` - Value at `indexRow`, `indexCol`
      */
     valueType get( uint8_t indexRow, uint8_t indexCol ){
-
         return data[ indexRow * ( rows - 1 ) + ( cols - 1 ) ];
-    };
+    }
 
     /**
      * @brief Retrieves the integer value at array index `index`.
      * 
      * @param indexRow Raw array index
      * 
-     * @return `valueType` Value at `index`
+     * @return `valueType` - Value at `index`
      */
-    valueType getRaw( uint8_t index ){
-
-        return data[ index ];
-    };
+    valueType getRaw( uint8_t index ){ return data[ index ]; }
     
     /**
      * @brief Getter for a reference at the start index of the data in the matrix
      * 
      * @returns `valueType*` - Reference to the start index of the matrix.
      */
-    const valueType* getDataReference() const {
+    const valueType* getDataReference() const { return data.data(); }
 
-        return data.data();
-    } 
 
     // Setters
 
@@ -116,10 +106,8 @@ public:
      * @param indexRow Row index
      * @param indexCol Column index
      * @param value New value to set
-     * 
      */
     void set( uint8_t indexRow, uint8_t indexCol, valueType value ){
-
         data[ indexRow * ( rows - 1 ) + ( cols - 1 ) ] = value;
     };
 
@@ -128,12 +116,8 @@ public:
      * 
      * @param indexRow Array index
      * @param value New value to set
-     * 
      */
-    void setRaw( uint8_t index, valueType value ){
-
-        data[ index ] = value;
-    };
+    void setRaw( uint8_t index, valueType value ){ data[ index ] = value; }
 
 
     // Multiply
@@ -157,31 +141,22 @@ public:
      */
     template< typename otherType, uint8_t otherColCount >
     Matrix< valueType, rowCount, otherColCount > multiply( Matrix< otherType, colCount, otherColCount > otherMatrix ){    
-        
         // Checks if the matrices are compatible
         if ( cols != otherMatrix.getRows() ){
-
-            //throw new Error(`Cannot multiply matrices have differing sizes: thisRow: ${this.rows}, otherCols: ${otherMatrix.cols}`);
+            throw new std::logic_error("Cannot multiply matrices have differing sizes: thisRow: ${this.rows}, otherCols: ${otherMatrix.cols}");
             std::cerr << "\n";
         }
 
         // Since: ( R, C ) x ( C, K ) = ( R, K )
         Matrix< valueType, rows, otherColCount > resultMatrix{};
-
         valueType sum = 0;
 
-        // Repeats for each row in A
         for ( uint8_t aRowIndex = 0; aRowIndex < rows; aRowIndex++ ){
-
-            // Repeats for each column in B
             for ( uint8_t bColIndex = 0; bColIndex < otherColCount; bColIndex++ ){
-
                 sum  = 0;
 
-                // Goes down B's rows, and across A's Columns
-                // `cols` is used as the bRows = ACols
+                // Goes down B's rows, and across A's Columns. `cols` is used as the bRows = ACols
                 for ( uint8_t bRowIndex = 0; bRowIndex < cols; bRowIndex++){
-
                     sum += get( aRowIndex, bRowIndex ) * otherMatrix.get( bRowIndex, bColIndex );
                 }
 
@@ -191,7 +166,6 @@ public:
 
         return resultMatrix;
     };
-
 
 };
 
@@ -217,7 +191,7 @@ private:
     uint8_t rows = 3;
     uint8_t cols = 3;
 
-    /** Stores the matrix data in a 1D `valueType` array.  */
+    /**< Stores the matrix data in a 1D `valueType` array.  */
     std::array< valueType, 9 > data = { 
         1.0, 0.0, 0.0, 
         0.0, 1.0, 0.0,
@@ -229,12 +203,14 @@ public:
     // Keeps original `multiply`, so this class can use both.
     using Matrix<valueType, 3, 3>::multiply;
 
-
     /** 
-     * @brief Default constructor
+     * @brief Default constructor.
      */
-    Matrix3x3(){};
+    Matrix3x3() = default;
 
+    /**
+     * @brief Default destructor.
+     */
     ~Matrix3x3() = default;
 
 
@@ -243,32 +219,27 @@ public:
     /**
      * @brief Returns a 3x3 matrix and vector3 multiplication. ( NewMatrix = This X Vector3 )
      * 
-     * @param vector Vector to multiply to this 
+     * @param vector Vector to multiply to this.
      * 
-     * @returns `Vector3` New vector3 translated by this matrix.
+     * @returns `Vector3` - New vector3 translated by this matrix.
      */
     Vector3 multiplyVector( Vector3 vector ){
-
         Vector3 resultVector = Vector3( 0.f, 0.f, 0.f );
-
         resultVector.x = ( this->getRaw(0) * vector.x + this->getRaw(1) * vector.y + this->getRaw(2) * vector.z );
         resultVector.y = ( this->getRaw(3) * vector.x + this->getRaw(4) * vector.y + this->getRaw(5) * vector.z );
         resultVector.z = ( this->getRaw(6) * vector.x + this->getRaw(7) * vector.y + this->getRaw(8) * vector.z );
-
         return resultVector;
     };
-
 
     /**
      * @brief Returns a 3x3 matrix and 3x3 matrix multiplication. ( NewMatrix = This X other3x3Matrix )
      * 
      * @param matrix 3x3 Matrix to multiply to this.
      * 
-     * @returns `Matrix3x3< valueType >` New 3x3 matrix.
+     * @returns `Matrix3x3< valueType >` - New 3x3 matrix.
      */
     template< typename otherType >
     Matrix3x3< valueType > multiply( Matrix3x3< otherType > matrix ){
-
         Matrix3x3< valueType > resultantMatrix{};
 
         /*
@@ -299,7 +270,6 @@ public:
 
         return resultantMatrix;
     };
-
 
 };
 
@@ -338,18 +308,27 @@ public:
     using Matrix<valueType, 4, 4>::multiply;
 
     /**
-     * @brief Default constructor
+     * @brief Default constructor.
      */
     Matrix4x4(){};
     
-
+    /**
+     * @brief Constructor for a new Matrix4x4.
+     * 
+     * @tparam valueType Type of the value of the matrix.
+     * @param fillValue Value to fill the matrix with.
+     */
     Matrix4x4( valueType fillValue ){
         data.fill( fillValue );
     };
 
-
+    /**
+     * @brief Default destructor.
+     */
     ~Matrix4x4() = default;
     
+
+    // Outputting
 
     /**
      * @brief Allows the use of `<iostream>` to print this object.
@@ -357,19 +336,16 @@ public:
      * @param os Output stream object.
      * @param obj Object to output into stream.
      * 
-     * @returns `ostream` Output stream object. 
+     * @returns `ostream` - Output stream object. 
      */
     friend std::ostream& operator<<( std::ostream& os, const Matrix4x4<valueType> obj ){
-
         os << "Matrix4x4: \n";
         os << "|" << obj.getRaw(0)  << "," << obj.getRaw(1)  << "," << obj.getRaw(2)  << "," << obj.getRaw(3)  << "|" << "\n";
         os << "|" << obj.getRaw(4)  << "," << obj.getRaw(5)  << "," << obj.getRaw(6)  << "," << obj.getRaw(7)  << "|" << "\n";
         os << "|" << obj.getRaw(8)  << "," << obj.getRaw(9)  << "," << obj.getRaw(10) << "," << obj.getRaw(11) << "|" << "\n";
         os << "|" << obj.getRaw(12) << "," << obj.getRaw(13) << "," << obj.getRaw(14) << "," << obj.getRaw(15) << "|";
-        
         return os;
     }
-
 
 
     // Getters
@@ -377,45 +353,30 @@ public:
     /**
      * @brief Returns the number of rows in the matrix.
      * 
-     * @returns `uint8_t` Number of rows.
+     * @returns `uint8_t` - Number of rows.
      */
-    uint8_t getRows(){
-        
-        return rows;
-    };
+    uint8_t getRows(){ return rows; }
 
     /**
      * @brief Returns the const number of rows in the matrix.
      * 
      * @returns `const uint8_t` Number of rows.
      */
-    const uint8_t getRows() const{
-        
-        return rows;
-    };
-
+    const uint8_t getRows() const{ return rows; }
 
     /**
      * @brief Returns the number of columns in the matrix.
      * 
-     * @returns `uint8_t` Number of columns.
+     * @returns `uint8_t` - Number of columns.
      */
-    uint8_t getCols(){
-
-        return cols;
-    };
+    uint8_t getCols(){ return cols; }
 
     /**
      * @brief Returns the const number of columns in the matrix.
      * 
-     * @returns `const uint8_t` Number of columns.
+     * @returns `const uint8_t` - Number of columns.
      */
-    const uint8_t getCols() const{
-
-        return cols;
-    };
-
-
+    const uint8_t getCols() const{ return cols; }
 
     /**
      * @brief Retrieves the integer value at matrix pos `indexRow`, `indexCol`.
@@ -423,10 +384,9 @@ public:
      * @param indexRow Row index
      * @param indexCol Column index
      * 
-     * @return `valueType` Value at `indexRow`, `indexCol`
+     * @return `valueType` - Value at `indexRow`, `indexCol`
      */
     valueType get( uint8_t indexRow, uint8_t indexCol ){
-
         return data[ indexRow * ( rows - 1 ) + ( cols - 1 ) ];
     };
 
@@ -436,37 +396,29 @@ public:
      * @param indexRow Row index
      * @param indexCol Column index
      * 
-     * @return `const valueType` Value at `indexRow`, `indexCol`
+     * @return `const valueType` - Value at `indexRow`, `indexCol`
      */
     const valueType get( uint8_t indexRow, uint8_t indexCol ) const{
-
         return data[ indexRow * ( rows - 1 ) + ( cols - 1 ) ];
     };
-
 
     /**
      * @brief Retrieves the integer value at array index `index`.
      * 
-     * @param indexRow Raw array index
+     * @param indexRow Raw array index.
      * 
-     * @return `valueType` Value at `index`
+     * @return `valueType` - Value at `index`.
      */
-    valueType getRaw( uint8_t index ){
-
-        return data[ index ];
-    };
+    valueType getRaw( uint8_t index ){ return data[ index ]; }
 
     /**
      * @brief Retrieves the const integer value at array index `index`.
      * 
-     * @param indexRow Raw array index
+     * @param indexRow Raw array index.
      * 
-     * @return `const valueType` Value at `index`
+     * @return `const valueType` - Value at `index`.
      */
-    const valueType getRaw( uint8_t index ) const{
- 
-        return data[ index ];
-    };
+    const valueType getRaw( uint8_t index ) const{ return data[ index ]; }
 
 
     // Setters
@@ -474,27 +426,19 @@ public:
     /**
      * @brief Sets the value of the matrix pos `indexRow`, `indexCol` to `value`.
      * 
-     * @param indexRow Row index
-     * @param indexCol Column index
-     * @param value New value to set
-     * 
+     * @param indexRow Row index.
+     * @param indexCol Column index.
+     * @param value New value to set.
      */
-    void set( uint8_t indexRow, uint8_t indexCol, valueType value ){
-
-        data[ indexRow * ( rows - 1 ) + ( cols - 1 ) ] = value;
-    };
+    void set( uint8_t indexRow, uint8_t indexCol, valueType value ){ data[ indexRow * ( rows - 1 ) + ( cols - 1 ) ] = value; }
 
     /**
      * @brief Sets the value of the array index `index` to `value`.
      * 
-     * @param index Array index
-     * @param value New value to set
-     * 
+     * @param index Array index.
+     * @param value New value to set.
      */
-    void setRaw( uint8_t index, valueType value ){
-
-        data[ index ] = value;
-    };
+    void setRaw( uint8_t index, valueType value ){ data[ index ] = value; }
 
 
     // Multiplication
@@ -502,35 +446,29 @@ public:
     /**
      * @brief Returns a 4x4 matrix and vector4 multiplication. ( NewMatrix = This X Vector4 )
      * 
-     * @param vector Vector to multiply to this. ( Vector to translate )
+     * @param vector Vector to multiply to this. ( Vector to translate ).
      * 
-     * @returns `Vector4` New vector translated by this matrix.
+     * @returns `Vector4` - New vector translated by this matrix.
      */
     Vector4 multiplyVector( Vector4 vector ){
-
         Vector4 resultVector = Vector4( 0.f, 0.f, 0.f, 0.f );
-
         resultVector.x = ( getRaw(0)  * vector.x + getRaw(1)  * vector.y + getRaw(2)  * vector.z + getRaw(3)  * vector.w );
         resultVector.y = ( getRaw(4)  * vector.x + getRaw(5)  * vector.y + getRaw(6)  * vector.z + getRaw(7)  * vector.w );
         resultVector.z = ( getRaw(8)  * vector.x + getRaw(9)  * vector.y + getRaw(10) * vector.z + getRaw(11) * vector.w );
         resultVector.w = ( getRaw(12) * vector.x + getRaw(13) * vector.y + getRaw(14) * vector.z + getRaw(15) * vector.w );
-
         return resultVector;
     };
-
 
     /**
      * @brief Returns a 4x4 matrix and 4x4 matrix multiplication. ( NewMatrix = This X other4x4Matrix )
      * 
      * @param matrix 4x4 Matrix to multiply to this.
      * 
-     * @returns `Matrix4x4<valueType>` New 4x4 matrix.
+     * @returns `Matrix4x4<valueType>` - New 4x4 matrix.
      */
     template< typename otherType >
     Matrix4x4<valueType> multiply( Matrix4x4<otherType> matrix ){
-        
         Matrix4x4< valueType > resultantMatrix{};
-
         /*
         { 00, 01, 02, 03 }
         { 04, 05, 06, 07 }
@@ -585,7 +523,7 @@ public:
     // Matrix Math
 
     /**
-     * @brief Scales the matrix by the `x`, `y`, `z` values
+     * @brief Scales the matrix by the `x`, `y`, `z` values.
      * 
      * { X, 0, 0, 0 }
      * 
@@ -595,23 +533,19 @@ public:
      * 
      * { 0, 0, 0, 1 }
      * 
-     * @param x X scale 
-     * @param y Y scale 
-     * @param z Z scale 
-     * 
+     * @param x X scale. 
+     * @param y Y scale. 
+     * @param z Z scale.
      */
     Matrix4x4<valueType>& scale( valueType x, valueType y, valueType z ){
-
         setRaw( 0, getRaw(0) * x );
         setRaw( 5, getRaw(5) * y );
         setRaw( 10, getRaw(10) * z );
-
         return *this;
     };
     
-
     /**
-     * @brief Translates this matrix by the `x`, `y`, `z` values
+     * @brief Translates this matrix by the `x`, `y`, `z` values.
      * 
      * { 0, 0, 0, X }
      * 
@@ -621,33 +555,29 @@ public:
      * 
      * { 0, 0, 0, 1 }
      * 
-     * @param x X translation 
-     * @param y Y translation 
-     * @param z Z translation 
+     * @param x X translation. 
+     * @param y Y translation. 
+     * @param z Z translation. 
      * 
      * @returns `Matrix4x4<valueType>` New translate matrix.
      */
     Matrix4x4<valueType> translate( valueType x, valueType y, valueType z ){
- 
         setRaw( 3, getRaw(3) + x );
         setRaw( 7, getRaw(7) + y );
         setRaw( 11, getRaw(11) + z );
-
         return *this;
     };
-
 
     /**
      * @brief Rotates the matrix by the `radians`.
      * 
-     * @param x X rotation 
-     * @param y Y rotation 
-     * @param z Z rotation
+     * @param x X rotation. 
+     * @param y Y rotation.
+     * @param z Z rotation.
      * 
      * @returns `Matrix4x4<valueType>` New rotated matrix.
      */
     Matrix4x4<valueType> rotate( valueType x, valueType y, valueType z ){
-
         Matrix4x4<valueType> rotX = Matrix4x4<valueType>();
         Matrix4x4<valueType> rotY = Matrix4x4<valueType>();
         Matrix4x4<valueType> rotZ = Matrix4x4<valueType>();
@@ -670,13 +600,9 @@ public:
         rotZ.setRaw(4, sin(z));
         rotZ.setRaw(5, cos(z));
 
-       
         Matrix4x4<valueType> combinedRotation = rotY.multiply(rotX).multiply(rotZ);
-
         return this->multiply( combinedRotation );
-
     };
-
 
 };
 

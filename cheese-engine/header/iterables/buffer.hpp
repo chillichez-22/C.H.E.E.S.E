@@ -24,11 +24,10 @@ public:
      * @returns `ostream` Output stream object. 
      */
     friend std::ostream& operator<<( std::ostream& os, const Buffer<bufferType> obj ){
-
         for ( uint32_t i = 0; i < obj.size(); i++ ){
             os << obj[i] << " " ;
         }
-
+        
         return os;
     }
 
@@ -43,11 +42,8 @@ public:
      * @returns `uint32_t` Index at which the `item` was placed.
      */
     uint32_t push_back( bufferType item ){
-
         data.push_back( item );
-
         uint32_t end = size() - 1;
-
         return end;
     }
 
@@ -59,14 +55,11 @@ public:
      * @returns `uint32_t` Index where the buffer was combined.
      */
     uint32_t push_back( Buffer< bufferType > buffer ){
-
         uint32_t startPoint = size();
 
         for ( uint32_t i = 0; i < buffer.size(); i++ ){
-
             data.push_back( buffer[i] );
         }
-
         return startPoint;
     }
 
@@ -74,7 +67,6 @@ public:
      * @brief Clears the entire buffer. 
      */
     void clear(){
-
         data.clear();
     }
 
@@ -88,10 +80,7 @@ public:
      * 
      * @returns `bufferType` Item at the `index`.
      */
-    bufferType& operator[]( uint32_t index ){
-        
-        return data[ index ];
-    }
+    bufferType& operator[]( uint32_t index ){ return data[ index ]; }
 
     /**
      * @brief Returns an item from the buffer, at the `index`.
@@ -100,10 +89,7 @@ public:
      * 
      * @returns `const bufferType` Item at the `index`.
      */
-    const bufferType& operator[]( uint32_t index ) const{
-        
-        return data[ index ];
-    }
+    const bufferType& operator[]( uint32_t index ) const{ return data[ index ]; }
 
 
     // Getters
@@ -114,7 +100,6 @@ public:
      * @returns `uint32_t` Number of items in the buffer.
      */
     uint32_t size(){
-
         uint32_t size = uint32_t( data.size() );
         return size;
     }
@@ -125,7 +110,6 @@ public:
      * @returns `const uint32_t` Number of items in the buffer.
      */
     const uint32_t size() const{
-
         uint32_t size = uint32_t( data.size() );
         return size;
     }

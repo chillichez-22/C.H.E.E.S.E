@@ -4,7 +4,6 @@
 // Ray2D
 
 Ray2D::Ray2D( Vector2 originPos, Vector2 dirVec ){
-
     origin = originPos;
     direction = dirVec;
 };
@@ -14,8 +13,11 @@ Ray2D::Ray2D( Vector2 originPos, Vector2 dirVec ){
 
 RayHit2D::RayHit2D(){};
 
-RayHit2D::RayHit2D( Vector2 collisionPoint, Vector2 uvCoord, float tValue ){
-
+RayHit2D::RayHit2D( 
+    Vector2 collisionPoint, 
+    Vector2 uvCoord, 
+    float tValue 
+){
     collision = collisionPoint;
     uv = uvCoord;
     t = tValue;

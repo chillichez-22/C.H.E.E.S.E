@@ -3,6 +3,7 @@
 #include <array>
 #include <string>
 #include <optional>
+
 #include <glad/glad.h>
 
 #include "components/texture.hpp"
@@ -22,7 +23,6 @@ private:
     unsigned int m_textureCount;    /*< Number of textures made, used to assign new TextureUnits. */
     std::array< std::optional<Texture>, TEXTURE_WALL_SIZE > m_textures;    /*< List of optionals of textures. */
 
-
 private:
 
     /**
@@ -34,7 +34,6 @@ private:
      */
     std::optional<int> findNextSpaceOnTheWall();
 
-    
     /**
      * @brief Loads a texture into OpenGL, and returns its unique index in the list.
      * 
@@ -44,9 +43,7 @@ private:
      */
     int loadTexture( char const* path );
 
-
 public:
-
 
     /** 
      * @brief Constructor for the texture manager. 

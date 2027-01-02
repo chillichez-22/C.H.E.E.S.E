@@ -23,19 +23,20 @@ struct Ray3D{
      * @param originPos Origin point, where the ray starts from.
      * @param dirVec Direction the ray will face.
      * 
-     * @returns `Ray3D` New Ray3D.
+     * @returns `Ray3D` - New Ray3D.
      */
     Ray3D( Vector3 originPos, Vector3 dirVec );
 
 };
 
-
+/**
+ * @brief Data on the hit of a `Ray3D` with another object.
+ */
 struct RayHit3D{
 
     Vector3 collision; /**< Collision point of the ray hit.*/
     Vector2 uv; /**< UV coord of the ray hit. */
     float t; /**< Scalar value from the ray, for the hit.*/
-
 
     /**
      * @brief Default Constructor
@@ -51,5 +52,10 @@ struct RayHit3D{
      * 
      * @returns `RayHit3D` New RayHit3D
      */
-    RayHit3D( Vector3 collisionPoint, Vector2 uvCoord, float tValue );
+    RayHit3D( 
+        Vector3 collisionPoint, 
+        Vector2 uvCoord, 
+        float tValue 
+    );
+    
 };

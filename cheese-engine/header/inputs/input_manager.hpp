@@ -1,5 +1,6 @@
 #pragma once
 
+
 /**
  * @brief Manager for the inputs in the scene and project.
  * 
@@ -12,7 +13,6 @@ class InputManager{
 
     /**
      * @brief Default constructor for the input manager. 
-     * 
      */    
     InputManager() = default;
 

@@ -82,7 +82,7 @@ public:
      * @param os Output stream object.
      * @param obj Object to output into stream.
      * 
-     * @returns `ostream` Output stream object. 
+     * @returns `ostream` - Output stream object. 
      */
     friend std::ostream& operator<<( std::ostream& os, const Vector4 obj ){
 
@@ -101,7 +101,7 @@ public:
  * @param vectorOne First vector to add.
  * @param vectorTwo Second vector to add.
  * 
- * @return New Vector4 of the added Vector4s.
+ * @returns `Vector4` - New Vector4 of the added Vector4s.
  */
 Vector4 add( Vector4& vectorOne, Vector4& vectorTwo );
 
@@ -111,7 +111,7 @@ Vector4 add( Vector4& vectorOne, Vector4& vectorTwo );
  * @param vectorOne First vector to subtract.
  * @param vectorTwo Second vector to subtract.
  * 
- * @return New Vector4 of the subtracted Vector4s.
+ * @returns `Vector4` - New Vector4 of the subtracted Vector4s.
  */
 Vector4 sub( Vector4& vectorOne, Vector4& vectorTwo );
 
@@ -121,7 +121,7 @@ Vector4 sub( Vector4& vectorOne, Vector4& vectorTwo );
  * @param vectorOne First vector to multiply.
  * @param vectorTwo Second vector to multiply.
  * 
- * @return New Vector4 of the divided Vector4s.
+ * @returns `Vector4` - New Vector4 of the divided Vector4s.
  */
 Vector4 multiply( Vector4& vectorOne, Vector4& vectorTwo );
 
@@ -131,7 +131,7 @@ Vector4 multiply( Vector4& vectorOne, Vector4& vectorTwo );
  * @param vectorOne First vector to divide.
  * @param vectorTwo Second vector to divide.
  * 
- * @return New Vector4 of the divided Vector4s.
+ * @returns `Vector4` - New Vector4 of the divided Vector4s.
  */
 Vector4 divide( Vector4& vectorOne, Vector4& vectorTwo );
 
@@ -143,7 +143,7 @@ Vector4 divide( Vector4& vectorOne, Vector4& vectorTwo );
  * 
  * @param vector Vector to find the magnitude.
  * 
- * @return Float of the magnitude of the Vector4s.
+ * @returns `float` - Float of the magnitude of the Vector4s.
  */
 float magnitude( Vector4& vector );
 
@@ -157,7 +157,7 @@ float magnitude( Vector4& vector );
  * @param vector Vector to be scaled.
  * @param factor Factor to scale the Vector4.
  * 
- * @return Vector4 of the vector scaled.
+ * @returns `Vector4` - Vector4 of the vector scaled.
  */
 Vector4 scale( Vector4& vector, float factor );
 
@@ -170,7 +170,7 @@ Vector4 scale( Vector4& vector, float factor );
  * @param vector Vector to be scaled.
  * @param factor Length to set the Vector4's magnitude.
  * 
- * @return Vector4 of the vector scaled to the factor.
+ * @returns `Vector4` - Vector4 of the vector scaled to the factor.
  */
 Vector4 scaleTo( Vector4& vector, float factor );
 
@@ -179,7 +179,7 @@ Vector4 scaleTo( Vector4& vector, float factor );
  * 
  * @param vector Vector to calculate the unit vector.
  * 
- * @return Vector4 for the unit vector.
+ * @returns `Vector4` - Vector4 for the unit vector.
  */
 Vector4 unit( Vector4& vector );
 
@@ -189,9 +189,6 @@ Vector4 unit( Vector4& vector );
  * @param vectorOne First vector.
  * @param vectorTwo Second vector.
  * 
- * @return Float of the dot product of the Vector4s.
+ * @returns `float` - Float of the dot product of the Vector4s.
  */
 float dot( Vector4& vectorOne, Vector4& vectorTwo );
-
-
-// Vector Rotations 

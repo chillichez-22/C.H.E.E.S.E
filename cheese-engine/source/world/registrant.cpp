@@ -1,13 +1,10 @@
-
 #include "world/registrant.hpp"
 
 
 // Private setters
 
 void Registrant::setIndex( uint32_t index ){
-
     if ( index > INDEX_MASK ){
-
         throw std::overflow_error( "Index Too Large" );
     }
 
@@ -17,11 +14,9 @@ void Registrant::setIndex( uint32_t index ){
 
 
 void Registrant::setType( ComponentType type ){
-
     uint32_t typeUint = static_cast<uint32_t>( type );
 
     if ( typeUint > TYPE_MASK ){
-
         throw std::overflow_error( "Type Too Large" );
     }
 
@@ -32,18 +27,15 @@ void Registrant::setType( ComponentType type ){
 // Getters
 
 uint32_t Registrant::getIndex(){
-
     return ( m_packedTypeIndex & INDEX_MASK );
 };
 
 
 uint32_t Registrant::getRawType(){
-
     return ( m_packedTypeIndex & ( TYPE_MASK << INDEX_BIT ) );
 };
 
 ComponentType Registrant::getType(){
-
     return static_cast< ComponentType >( m_packedTypeIndex & ( TYPE_MASK << INDEX_BIT ) );
 };
 

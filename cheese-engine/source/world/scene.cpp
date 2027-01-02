@@ -1,14 +1,14 @@
 #include "world/scene.hpp"
 
-Scene::~Scene(){
 
+Scene::~Scene(){
+    // Complete
 };
 
 
-/* Rendering */
+// Rendering 
 
 void Scene::renderScene( std::float32_t& deltaTime, SDL_Window* windowPtr ){
-
     // for each entity
 
     // Get Transform3D
@@ -18,40 +18,22 @@ void Scene::renderScene( std::float32_t& deltaTime, SDL_Window* windowPtr ){
     // Get Shader
 }
 
-
 void Scene::renderUI( std::float32_t& deltaTime, SDL_Window* windowPtr ){
-
-    
+    // Complete
 }
 
 
+// Getters
 
-/* Getters */
+int& Scene::getIndex(){ return m_index; }
 
-int& Scene::getIndex(){
+std::string& Scene::getName(){ return m_name; }
 
-    return m_index;
-}
-
-std::string& Scene::getName(){
-
-    return m_name;
-}
-
-Registry& Scene::getECS(){
-
-    return m_entityComponentSystem;
-}
+Registry& Scene::getECS(){ return m_entityComponentSystem; }
 
 
-/* Setters */
+// Setters
 
-void Scene::setIndex( int index ){
+void Scene::setIndex( int index ){ m_index = index; }
 
-    m_index = index;
-}
-
-void Scene::setName( const char* name ){
-
-    m_name = name;
-}
+void Scene::setName( const char* name ){ m_name = name; }

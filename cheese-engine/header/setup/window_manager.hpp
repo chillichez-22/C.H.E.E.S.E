@@ -28,7 +28,6 @@ public:
      * @param windowTitle Title to initialise the window with.
      */
     WindowManager(
-
         unsigned int windowWidth,
 	    unsigned int windowHeight,
 	    std::string windowTitle

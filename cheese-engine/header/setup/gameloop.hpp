@@ -26,7 +26,6 @@
  * @brief Timings for the game.
  */
 struct Timings{
-
 	std::uint8_t fps = 60;	/*< Frame rate of the game, how many frames to calculate per 1 second. */
 	std::uint64_t nanosecondsPerFrame = 1'000'000'000ULL / fps; /** < How many nanoseconds seconds 1 frame will take, at the current `fps` */
     
@@ -44,7 +43,6 @@ struct Timings{
  * @brief Timings for debugging/testing.
  */
 struct DebugTimings{
-
 	bool shouldLimitRuns = false;	/*< Should the game only run the loop once? */
 	uint64_t totalRunLimit = 1;		/*< Number of runs. */
 
@@ -115,9 +113,6 @@ void render(
     WindowManager& mainWindowManager
 );
 
-
-// End
-
 /**
  * @brief Calculates frame-rates and timing at the end of each frame.
  * 
@@ -141,7 +136,7 @@ bool debugEnd(
 );
 
 
-////
+// End
 
 /**
  * @brief Does end game-loop operations, like freeing memory, unbinding, destroying variables.
