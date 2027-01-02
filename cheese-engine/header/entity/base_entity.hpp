@@ -17,10 +17,11 @@ protected:
     std::string m_name = "";   /**< Entity's name. */ 
     unsigned int m_index;  /**< Entity's index in the list. */
 
-
     std::vector< Registrant > m_components;
     
 public:
+
+    // Constructor
 
     /**
      * @brief Default constructor for a new entity.

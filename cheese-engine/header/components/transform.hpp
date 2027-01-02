@@ -1,12 +1,11 @@
 #pragma once
 
-#include <iostream>
 #include <array>
 #include <cstdint>
+#include <iostream>
 #include <stdfloat>
 
 #include "components/base_component.hpp"
-
 #include "maths/vector_3.hpp"
 #include "maths/matrix.hpp"
 
@@ -24,24 +23,23 @@ private:
 
 public:
 
+    // Constructor
+
     /**
      * @brief Default constructor for the transform 3d.
      */
     Transform3D() = default;
-
 
     /**
      * @brief Constructor for a new transform 3d.
      * 
      * @param name Name of the transform.
      * @param index Index of the component in the component's list.
-     * 
      * @param pos Position to initialise the transform with.
      * @param rotation Euler rotation in degrees, to initialise the transform with.
      * @param scale Scale to initialise the transform with.
      */
     Transform3D(
-
         std::string name,
         unsigned int index,
         Vector3 pos,
@@ -49,11 +47,61 @@ public:
         Vector3 scale
     );
 
-
     /**
      * @brief Default destructor for the transform 3d.
      */
     ~Transform3D() = default;
+
+        
+    // Component Functionality
+    
+    /**
+     * @brief Runs only once, when this component is first initialised.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void awake( Entity*& entity ) override;
+
+    /**
+     * @brief Runs after the component is initialised, and when even scene is first run.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void start( Entity*& entity ) override;
+
+    /**
+     * @brief Runs every frame.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void update( Entity*& entity ) override;
+
+    /**
+     * @brief Runs when this component is deleted.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void end( Entity*& entity ) override;
 
 
     // Outputting
@@ -75,8 +123,8 @@ public:
         return os;
     }
 
-
-    // Matrix
+        
+    // Getters
 
     /**
      * @brief Gets the transform as a 4x4 matrix.
@@ -84,18 +132,6 @@ public:
      * @returns `Matrix4x4<float>` - 4x4 Matrix representing the 3d transform.
      */
     Matrix4x4<float> getMatrix();
-
-    /**
-     * @brief Updates the transform by a 4x4 matrix.
-     * 
-     * @param matrix Matrix to offset the transform by. Additive, does not completely overwrite the transform 3d. 
-     */
-    void setMatrix( Matrix4x4<float> matrix );
-
-
-    // Getters
-
-    // Position
 
     /**
      * @brief Gets the position values for x,y,z axis.
@@ -125,9 +161,6 @@ public:
      */
     float getPosZ() const;
 
-
-    // Rotation
-
     /**
      * @brief Gets the rotation angle ( in degrees ) for x,y,z axis.
      * 
@@ -155,9 +188,6 @@ public:
      * @returns `float` - Z axis angle.
      */
     float getRotationZ() const;
-
-
-    // Scale
 
     /**
      * @brief Gets the scale values for x,y,z axis.
@@ -190,7 +220,12 @@ public:
     
     // Setters
 
-    // Position
+    /**
+     * @brief Updates the transform by a 4x4 matrix.
+     * 
+     * @param matrix Matrix to offset the transform by. Additive, does not completely overwrite the transform 3d. 
+     */
+    void setMatrix( Matrix4x4<float> matrix );
 
     /**
      * @brief Sets a new position.
@@ -220,9 +255,6 @@ public:
      */
     void setPosZ( float z );
 
-
-    // Rotate
-
     /**
      * @brief Sets a new rotation. Uses euler degrees to represent the angle
      * 
@@ -251,9 +283,6 @@ public:
      */
     void setRotateZ( float degrees );
 
-
-    // Scale
-
     /**
      * @brief Sets a new scale.
      * 
@@ -281,6 +310,5 @@ public:
      * @param z New Z axis scale.
      */
     void setScaleZ( float z );
-
 
 };

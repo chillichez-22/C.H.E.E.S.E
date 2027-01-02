@@ -2,10 +2,9 @@
 
 #include <cstdint>
 
-#include "components/base_component.hpp"
-
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
+#include "components/base_component.hpp"
 #include "rendering/view_volume.hpp"
 
 
@@ -26,7 +25,7 @@ private:
     Vector3 m_right;    /*< 3D Vector pointing in the right direction. */
     Vector3 m_up;       /*< 3D Vector pointing in the up direction. */
 
-    Frustum m_cameraViewVolume;   /**< Viewing volume of the camera*/
+    Frustum m_cameraViewVolume;   /**< Viewing volume of the camera. */
 
 
 public:
@@ -46,7 +45,7 @@ public:
      * 
      * - `cameraViewVolume` = default: 0 left, right, bottom, top, near, far.
      * 
-     * @returns `Camera` New camera with default values.
+     * @returns `Camera` - New camera with default values.
      */
     Camera();
 
@@ -58,7 +57,7 @@ public:
      * @param fieldOfView FOV of the camera.
      * @param renderDist Render distance of the camera.
      * 
-     * @returns `Camera` New camera for the scene.
+     * @returns `Camera` - New camera for the scene.
      */
     Camera( 
         Vector3 camPos,
@@ -66,6 +65,57 @@ public:
         float fieldOfView, 
         float renderDist 
     );
+    
+
+    // Component Functionality
+    
+    /**
+     * @brief Runs only once, when this component is first initialised.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void awake( Entity*& entity ) override;
+
+    /**
+     * @brief Runs after the component is initialised, and when even scene is first run.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void start( Entity*& entity ) override;
+
+    /**
+     * @brief Runs every frame.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void update( Entity*& entity ) override;
+
+    /**
+     * @brief Runs when this component is deleted.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void end( Entity*& entity ) override;
 
 
     // Getters
@@ -77,13 +127,12 @@ public:
      */
     Frustum& ViewVolume();
 
-
     /**
      * @brief Getter for the aspectRatio.
      * 
      * @details Abstracts the `cameraViewVolumes`'s aspect ratio value.
      * 
-     * @returns `float` Aspect ratio of the camera.
+     * @returns `float&` - Reference to the aspect ratio of the camera.
      */
     float& getAspectRatio();
 
@@ -92,7 +141,7 @@ public:
      * 
      * @details Abstracts the `cameraViewVolumes`'s fov value.
      * 
-     * @returns `float` Fov of the camera.
+     * @returns `float&` - Reference to the fov of the camera.
      */
     float& getFov();
 
@@ -101,33 +150,28 @@ public:
      * 
      * @details Abstracts the `cameraViewVolumes`'s far value.
      * 
-     * @returns `float` Camera's render distance.
+     * @returns `float&` - Reference to the camera's render distance.
      */
     float& getRenderDistance();
-
 
 	/**
 	 * @brief Getter for the front (forward) vector of the camera.
 	 *
-	 * @return
-	 * `glm::vec3&` Reference to this camera's local front-facing (forward-facing)
-	 * vector.
+	 * @return `Vector3&` - Reference to this camera's local front-facing (forward-facing) vector.
 	 */
 	Vector3& getFront();
 
 	/**
 	 * @brief Getter for the up vector of the camera.
 	 *
-	 * @return
-	 * `glm::vec3&` Reference to this camera's local upwards-facing vector.
+	 * @return `Vector3&` - Reference to this camera's local upwards-facing vector.
 	 */
 	Vector3& getUp();
 
 	/**
 	 * @brief Getter for the right vector of the camera.
 	 * 
-	 * @return 
-	 * `glm::vec3&` Reference to this camera's local right-facing vector.
+	 * @return `Vector3&` - Reference to this camera's local right-facing vector.
 	 */
 	Vector3& getRight();
 
@@ -138,6 +182,9 @@ public:
      * @brief Sets a new aspect ratio for the camera. 
      * 
      * @details Abstracts the `cameraViewVolumes`'s setter for the aspect ratio.
+     * 
+     * @param newAspectRatio Value for the new aspect ratio for the camera ( width / height ).
+     * 
      */
     void setAspectRatio( float newAspectRatio );
 
@@ -145,6 +192,9 @@ public:
      * @brief Sets a new fov for the camera. 
      * 
      * @details Abstracts the `cameraViewVolumes`'s setter for the fov. 
+     * 
+     * @param newFov Value for the new fov of the camera.
+     * 
      */
     void setFov( float newFov );
 
@@ -152,7 +202,9 @@ public:
      * @brief Sets a new render distance for the camera.
      * 
      * @details Abstracts the `cameraViewVolumes`'s setter for the far.
-    */
+     * 
+     * @param newDistance Value for the new render distance for the camera.
+     */
     void setRenderDistance( float newDistance );
 
 };

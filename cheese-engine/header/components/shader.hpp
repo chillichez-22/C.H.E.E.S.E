@@ -6,9 +6,7 @@
 #include <string>
 #include <glad/glad.h>
 
-
 #include "components/base_component.hpp"
-
 #include "maths/vector_2.hpp"
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
@@ -57,15 +55,12 @@ public:
 	 * 
 	 * @param name Name of the shader.
      * @param index Index of the component, in it's component list.
-	 * 
 	 * @param vertexPath Pointer to the path for the vertex shader.
 	 * @param fragmentPath Pointer to the path for the fragment shader.
 	 */
 	Shader(
-
 		std::string name,
     	unsigned int index,
-
 		const char* vertexPath, 
 		const char* fragmentPath
 	);
@@ -77,27 +72,78 @@ public:
 	 * @param fragmentPath Pointer to the path for the fragment shader.
 	 */
 	Shader(
-		
 		std::string name,
     	unsigned int index,
-
 		std::string vertexPath, 
 		std::string fragmentPath
 	);
 
+
+	// Initialisation
 
 	/**
 	 * @brief Uses the shader.
 	 */
 	void use();
 
+	    
+    // Component Functionality
+    
+    /**
+     * @brief Runs only once, when this component is first initialised.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void awake( Entity*& entity ) override;
 
-	// Getter
+    /**
+     * @brief Runs after the component is initialised, and when even scene is first run.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void start( Entity*& entity ) override;
+
+    /**
+     * @brief Runs every frame.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void update( Entity*& entity ) override;
+
+    /**
+     * @brief Runs when this component is deleted.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void end( Entity*& entity ) override;
+
+
+	// Getters
 
 	/**
 	 * @brief Getter for the Shader's ID
 	 * 
-	 * @return `uint` ID for the shader.
+	 * @return `uint` - ID for the shader.
 	 */
 	inline unsigned int getID() const { return m_id; }
 
@@ -137,9 +183,6 @@ public:
 		float value
 	) const;
 
-
-    // Vectors
-
 	/**
 	 * @brief Sets a vector 2.
 	 * 
@@ -163,7 +206,6 @@ public:
 		float x, 
 		float y
 	) const;
-
 
 	/**
 	 * @brief Sets a vector 3.
@@ -190,7 +232,6 @@ public:
 		float y, 
 		float z
 	) const;
-
 
 	/**
 	 * @brief Sets a vector 4.
@@ -219,9 +260,6 @@ public:
 		float z, 
 		float w
 	);
-
-
-    // Matrix
 
 	/**
 	 * @brief Sets a matrix 2x2.
@@ -256,7 +294,6 @@ public:
 		const Matrix4x4<float>& mat
 	) const;
 
-
 	/**
 	 * @brief Sets a uniform block.
 	 * 
@@ -267,7 +304,6 @@ public:
 		const std::string& name, 
 		unsigned int uniformBlock
 	) const;
-
 
 };
 #endif

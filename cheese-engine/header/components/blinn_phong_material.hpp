@@ -26,6 +26,7 @@ private:
 
 public:
 
+    // Constructors
 
     /**
      * @brief Default constructor for a blinn phong material.
@@ -35,26 +36,19 @@ public:
     /**
      * @brief Constructor for a new blinn phong material.
      * 
-     * 
      * @param name Name of the blinn phong material.
      * @param index Index of the component, in it's component list.
-     * 
      * @param diffuseTexturePath Path to a diffuse texture.
      * @param specularTexturePath Path to a specular texture.
      * @param normalTexturePath Path to a normal texture.
-     * 
      */
     BlinnPhongMaterial(
-        
         std::string name,
         unsigned int index,
-
         TextureManager& textureManger,
-        
         std::string diffuseTexturePath,
         std::string specularTexturePath,
         std::string normalTexturePath
-
     );
 
     /**
@@ -62,37 +56,80 @@ public:
      * 
      * @param name Name of the blinn phong material.
      * @param index Index of the component, in it's component list. 
-     * 
      * @param albedoColour Base material colour, if shone in flat white lighting.
-     * 
      * @param specularPower Power of the specular, lower = brighter & smaller.
      * @param specularIntensity Brightness factor for the specular component.
-     * 
      * @param fresnelColour Colour for the fresnel lighting.
      * @param fresnelPower Power of the fresnel.
      * @param fresnelIntensity Brightness factor for the fresnel component.
      *
      */
     BlinnPhongMaterial(
-
         std::string name,
         unsigned int index,
-
         Vector4 albedoColour,
-
         float specularPower,
         float specularIntensity = 1.f,
-
         Vector3 fresnelColour = Vector3(1.f),
         float fresnelPower = 1.f,
         float fresnelIntensity = 1.f
     );
 
-    
     /**
      * @brief Destructor for the material.
      */
     ~BlinnPhongMaterial();
+
+
+    // Component Functionality
+    
+    /**
+     * @brief Runs only once, when this component is first initialised.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void awake( Entity*& entity ) override;
+
+    /**
+     * @brief Runs after the component is initialised, and when even scene is first run.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void start( Entity*& entity ) override;
+
+    /**
+     * @brief Runs every frame.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void update( Entity*& entity ) override;
+
+    /**
+     * @brief Runs when this component is deleted.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void end( Entity*& entity ) override;
 
 
     // Uniforms
@@ -114,23 +151,21 @@ public:
     /**
      * @brief Getter for the albedo colour.
      * 
-     * @returns `vec4&` - Reference to a vec4, containing the RGBA colour value.
+     * @returns `Vector4&` - Reference to a Vector4, containing the RGBA colour value.
      */
     Vector4& getAlbedo();
 
-    
     /**
      * @brief Getter for the diffuse colour.
      * 
-     * @returns `vec3&` - Reference to a vec3, containing the RGB colour value.
+     * @returns `Vector3&` - Reference to a Vector3, containing the RGB colour value.
      */
     Vector3& getDiffuse();
-
 
     /**
      * @brief Getter for the specular colour.
      * 
-     * @returns `vec3&` - Reference to a vec3, containing the RGB colour value.
+     * @returns `Vector3&` - Reference to a Vector3, containing the RGB colour value.
      */
     Vector3& getSpecular();
 
@@ -148,11 +183,10 @@ public:
      */
     float& getSpecularIntensity();
 
-
     /**
      * @brief Getter for the fresnel colour.
      * 
-     * @returns `vec3&` - Reference to a vec3, containing the RGB colour value.
+     * @returns `Vector3&` - Reference to a Vector3, containing the RGB colour value.
      */
     Vector3& getFresnel();
 
@@ -171,7 +205,6 @@ public:
     float& getFresnelIntensity();
     
 
-
     // Setters   
 
     /**
@@ -181,14 +214,12 @@ public:
      * */    
     void setAlbedo( Vector4 colour );
 
-
     /**
      * @brief Setter for the diffuse colour.
      * 
      * @param colour RGB Colour to set.
      */
     void setDiffuse( Vector3 colour );
-
 
     /**
      * @brief Setter for the specular colour.
@@ -200,16 +231,17 @@ public:
     /**
      * @brief Setter for the specular power.
      * 
-     * @param contribution Contribution to set for the specular. */    
+     * @param contribution Contribution to set for the specular. 
+     */    
     void setSpecularPower( float power );
 
     /**
      * @brief Setter for the specular intensity.
      * 
-     * @param intensity Intensity to set for the specular. */    
+     * @param intensity Intensity to set for the specular. 
+     */    
     void setSpecularIntensity( float intensity );
 
-    
     /**
      * @brief Setter for the fresnel colour.
      * 
@@ -220,13 +252,15 @@ public:
     /**
      * @brief Setter for the fresnel power.
      * 
-     * @param contribution Contribution to set for the fresnel. */    
+     * @param contribution Contribution to set for the fresnel. 
+     */    
     void setFresnelPower( float power );
     
     /**
      * @brief Setter for the fresnel intensity.
      * 
-     * @param intensity Intensity to set for the fresnel. */    
+     * @param intensity Intensity to set for the fresnel. *
+     */    
     void setFresnelIntensity( float intensity );
 
 };

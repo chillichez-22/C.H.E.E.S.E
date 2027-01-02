@@ -2,6 +2,9 @@
 
 #include <string>
 
+#include "world/register.hpp"
+#include "entity/base_entity.hpp"
+
 
 /**
  * @brief Base component class.
@@ -10,11 +13,11 @@ class Component{
 
 protected:
 
-    std::string m_name = "";   /**< Component's name. */ 
-    unsigned int m_index;  /*< Component's index in the list. */
-
+    std::string m_name = "";    /**< Component's name. */ 
+    unsigned int m_index;       /*< Component's index in the list. */
 
 public:
+
 
     // Constructor
 
@@ -28,11 +31,63 @@ public:
      * 
      * @param name Name of the component.
      * @param index Index of the component, in it's component list.
+     * 
      */
     Component(
         std::string name,
         unsigned int index
     );
+
+
+    /**
+     * @brief Runs only once, when this component is first initialised.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     * 
+     */
+    virtual void awake( Entity*& entity );
+
+    /**
+     * @brief Runs after the component is initialised, and when even scene is first run.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    virtual void start( Entity*& entity );
+
+    /**
+     * @brief Runs every frame.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    virtual void update( Entity*& entity );
+
+    /**
+     * @brief Runs when this component is deleted.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    virtual void end( Entity*& entity );
 
     
     // Getter

@@ -6,7 +6,7 @@ Standards.md
 
 #### Files
 
-All `files` will be lowercase with _ to separate new words.
+All `files` will be snake_case with lowercase letters with _ to separate new words.
 Absolutely no spaces are to be used in naming of any file.
 
 main.cpp

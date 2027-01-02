@@ -24,6 +24,7 @@ private:
 
 public:
 
+    // Constructors
 
     /**
      * @brief Default constructor for the mesh.
@@ -37,53 +38,41 @@ public:
      * Default values are for a 3 attributes: Pos Uv Normal; 
      * 
      * With layout: 3 float, 2 int, 3 float. 
-     * 
-     * 
+     *
      * @param name Name of the mesh.
      * @param index Index of the component, in it's component list.
-     * 
      * @param vertexData Contiguous list of floats for the vertex data.
      * @param indexData Contiguous list of ints for the index data.
-     * 
-     * 
      * @param attributeCount Number of attributes.
      * 
-     * @param countsOfAttributes List containing the number of values each attribute has. 
+     * @param countsOfAttributes List containing the number of values each attribute has.
      * Example: `float float float | float float` = `3, 2`
      * 
      * @param typesOfAttributes List containing the types for each attribute's values.
      * Example: `Pos | UV | Normal` = `float, int, float`
      * 
-     * 
      * @param indexOffset Offset for the starting position of the indexData.
      * @param vertexOffset Offset for the starting vertex in the indexData.
-     * 
      */
     Mesh( 
-
         std::string name,
         unsigned int index,
-
         std::vector<float> vertexData,
         std::vector<int> indexData,
-
         int attributeCount = 3,
         std::vector<int> countsOfAttributes = std::vector<int>{3, 2, 3},
         std::vector<GLenum> typesOfAttributes = std::vector<GLenum>{ GL_FLOAT, GL_INT, GL_FLOAT },
-
         int indexOffset = 0,
         int vertexOffset = 0
     );
     
-
-
     /**
      * @brief Destructor for the mesh.
      */
     ~Mesh();
 
 
-    // Initialiser
+    // Initialisation
 
     /**
      * @brief Calculates the stride, and the cumulative stride for each attribute.
@@ -106,7 +95,6 @@ public:
      * 
      */
     std::vector< int > calculateStrides(
-
         int attributeCount,
         std::vector<int> countsOfAttributes
     );
@@ -114,11 +102,8 @@ public:
     /**
      * @brief Binds the mesh's data into opengl buffers.
      * 
-     * 
      * @param vertexData Contiguous list of floats for the vertex data.
      * @param indexData Contiguous list of ints for the index data.
-     * 
-     * 
      * @param attributeCount Number of attributes.
      * 
      * @param countsOfAttributes List containing the number of values each attribute has. 
@@ -127,25 +112,72 @@ public:
      * @param typesOfAttributes List containing the types for each attribute's values.
      * Example: `Pos | UV | Normal` = `float, int, float`
      * 
-     * 
      * @param indexOffset Offset for the starting position of the indexData.
      * @param vertexOffset Offset for the starting vertex in the indexData.
      */
     void bind( 
-
         std::vector<float> vertexData,
         std::vector<int> indexData,
-
         int attributeCount = 3,
         std::vector<int> countsOfAttributes = std::vector<int>{3, 2, 3},
         std::vector<GLenum> typesOfAttributes = std::vector<GLenum>{ GL_FLOAT, GL_INT, GL_FLOAT },
-
         int indexOffset = 0,
         int vertexOffset = 0
     );
+        
+    
+    // Component Functionality
+    
+    /**
+     * @brief Runs only once, when this component is first initialised.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void awake( Entity*& entity ) override;
+
+    /**
+     * @brief Runs after the component is initialised, and when even scene is first run.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void start( Entity*& entity ) override;
+
+    /**
+     * @brief Runs every frame.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void update( Entity*& entity ) override;
+
+    /**
+     * @brief Runs when this component is deleted.
+     * 
+     * @details 
+     * We dont pass in a index for the entity as we would have to find it in the registry again.
+     * And that is a waste of time, considering we already have it. Since we used it to find this
+     * component. 
+     * 
+     * @param entity Reference to the pointer of the entity, that uses this component.
+     */
+    void end( Entity*& entity ) override;
 
 
-    // Getter
+    // Getters
 
     /** 
      * @brief Getter for the mode to render the mesh.
@@ -155,7 +187,7 @@ public:
     GLenum& getRenderMode();
 
 
-    // Setter
+    // Setters
 
     /** 
      * @brief Getter for the mode to render the mesh.
