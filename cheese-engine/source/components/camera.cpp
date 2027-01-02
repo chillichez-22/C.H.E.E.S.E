@@ -1,4 +1,6 @@
-#include "entity/camera.hpp"
+
+#include "components/camera.hpp"
+
 
 Camera::Camera(){};
 

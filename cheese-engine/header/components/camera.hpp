@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-#include "entity/base_entity.hpp"
+#include "components/base_component.hpp"
 
 #include "maths/vector_3.hpp"
 #include "maths/vector_4.hpp"
@@ -16,21 +16,20 @@
  * If a scene has no camera, then the scene will be viewed from the world origin, with no rotation, perspective, object-ordering or clipping
  * 
  */
-class Camera : public Entity{
+class Camera : public Component{
 
 private:
-
-    Frustum m_cameraViewVolume;   /**< Viewing volume of the camera*/
 
     float m_zoom;   /*< Zoom of the camera. */
 
     Vector3 m_front;    /*< 3D Vector pointing in the front direction. */
-	Vector3 m_right;    /*< 3D Vector pointing in the right direction. */
-	Vector3 m_up;       /*< 3D Vector pointing in the up direction. */
+    Vector3 m_right;    /*< 3D Vector pointing in the right direction. */
+    Vector3 m_up;       /*< 3D Vector pointing in the up direction. */
+
+    Frustum m_cameraViewVolume;   /**< Viewing volume of the camera*/
 
 
 public:
-
 
     /**
      * @brief Default constructor for the camera.
@@ -50,7 +49,6 @@ public:
      * @returns `Camera` New camera with default values.
      */
     Camera();
-
 
     /**
      * @brief Creates a new camera class to view the scene.

@@ -3,4 +3,3 @@
 // Barrell File for Entities
 
 #include "entity/base_entity.hpp"
-#include "entity/camera.hpp"

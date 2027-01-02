@@ -6,6 +6,7 @@ set( components_sources
 
     "source/components/base_component.cpp"
     "source/components/blinn_phong_material.cpp"
+    "source/components/camera.cpp"
     "source/components/material.cpp"
     "source/components/mesh.cpp"
     "source/components/shader.cpp"
@@ -17,9 +18,7 @@ set( components_sources
 set( entity_sources 
 
     "source/entity/entity.cpp"
-
     "source/entity/base_entity.cpp"
-    "source/entity/camera.cpp"
     
 )
 
@@ -141,6 +140,7 @@ set( ui_sources
 
 set( world_sources
     
+    "source/world/register.cpp"
     "source/world/registrant.cpp"
     "source/world/registry.cpp"
     "source/world/scene.cpp"
